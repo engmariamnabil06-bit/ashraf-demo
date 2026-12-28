@@ -468,3 +468,9 @@ a.erow:hover b{color:var(--gold-2)}
 .bdial b{font-family:var(--display);font-size:26px;color:#fff;line-height:1;display:block}
 .bdial span{display:block;font-size:10.5px;letter-spacing:.12em;color:rgba(243,239,231,.55);text-align:center;margin-top:3px}
 @media (max-width:760px){.hero-band .wrap{grid-template-columns:1fr}.bmeta{display:none}}
+
+/* exam intro as a photographic panel */
+.exam-intro{position:relative;overflow:hidden;background-image:linear-gradient(to left,rgba(5,7,8,.97) 12%,rgba(5,7,8,.78) 62%,rgba(5,7,8,.55)),url(photos/cairo.jpg);background-size:cover;background-position:center 42%}
+.exam-intro h2,.exam-intro p,.exam-intro .eyebrow,.exam-intro .exam-facts,.exam-intro .btn{position:relative;z-index:2}
+.exam-intro::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 8% 90%,rgba(217,164,91,.16),transparent 55%);pointer-events:none}
+.auth-mark{display:inline-grid;place-items:center;width:46px;height:46px;border:1px solid rgba(217,164,91,.4);font-family:var(--display);font-size:22px;color:var(--gold);margin-bottom:16px}
