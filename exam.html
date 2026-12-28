@@ -7,7 +7,7 @@
 <meta name="description" content="امتحان على الدرس الأول من منهج أولى ثانوي: خمسة أسئلة، عشر دقايق، تصحيح فوري ومراجعة لكل سؤال.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/ds3.css?v=13">
+<link rel="stylesheet" href="assets/ds3.css?v=16">
 </head>
 <body id="top">
 
@@ -49,14 +49,14 @@
         <h2>الدرس الأول: حضارة مصر القديمة</h2>
         <p>خمسة أسئلة على اللي اتشرح في الدرس. التصحيح فوري، وكل سؤال بيطلعلك ليه الإجابة دي صح. الوقت عشر دقايق، ولو الوقت خلص الامتحان بيتسلّم لوحده.</p>
         <div class="exam-facts"><span class="chip">٥ أسئلة</span><span class="chip">١٠ دقايق</span><span class="chip">٥ درجات</span><span class="chip">أولى ثانوي</span></div>
-        <button class="btn" id="start">ابدأ الامتحان</button>
+        <button class="btn btn-solid" id="start">ابدأ الامتحان</button>
       </div>
 
       <div id="qwrap" style="display:none"></div>
 
       <div class="exam-foot" id="foot" style="display:none">
         <span class="eb-count" id="hint">اختار إجابة لكل سؤال، وبعدها سلّم.</span>
-        <button class="btn" id="submit" disabled>سلّم الامتحان</button>
+        <button class="btn btn-solid" id="submit" disabled>سلّم الامتحان</button>
       </div>
 
       <div class="res" id="res"></div>
@@ -148,9 +148,9 @@ function finish(){
   const score=ans.reduce((s,a,qi)=>s+(a===Q[qi].a?1:0),0);
   const pct=Math.round(score/Q.length*100), C=2*Math.PI*56;
   const r=$('#res');
-  r.innerHTML='<div class="score"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" stroke="rgba(243,239,231,.12)" stroke-width="4" fill="none"/><circle cx="66" cy="66" r="56" stroke="#D9A45B" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C-C*pct/100)+'"/></svg><div><b>'+ar(score)+'/'+ar(Q.length)+'</b><span>'+ar(pct)+'٪</span></div></div><div class="score-txt"><span class="eyebrow">النتيجة</span><h2>'+(pct>=80?'تمام، الدرس ثابت':pct>=50?'كويس، محتاج مراجعة':'راجع الدرس تاني')+'</h2><p>جاوبت '+ar(score)+' من '+ar(Q.length)+' صح في '+mmss(600-left)+'. تحت كل سؤال الإجابة الصح وليه.</p></div></div>'
+  r.innerHTML='<div class="scorecard"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" stroke="rgba(243,239,231,.12)" stroke-width="4" fill="none"/><circle cx="66" cy="66" r="56" stroke="#D9A45B" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C-C*pct/100)+'"/></svg><div><b>'+ar(score)+'/'+ar(Q.length)+'</b><span>'+ar(pct)+'٪</span></div></div><div class="score-txt"><span class="eyebrow">النتيجة</span><h2>'+(pct>=80?'تمام، الدرس ثابت':pct>=50?'كويس، محتاج مراجعة':'راجع الدرس تاني')+'</h2><p>جاوبت '+ar(score)+' من '+ar(Q.length)+' صح في '+mmss(600-left)+'. تحت كل سؤال الإجابة الصح وليه.</p></div></div>'
    +Q.map((q,qi)=>{const ok=ans[qi]===q.a;return '<div class="rev '+(ok?'':'bad')+'"><div class="rt">'+ar(qi+1)+'. '+q.t+'</div><div class="ra">'+(ok?'إجابتك صح: ':'الإجابة الصح: ')+q.o[q.a]+'</div><div style="color:var(--ink-3);font-size:13.5px;margin-top:6px">'+q.e+'</div></div>'}).join('')
-   +'<div class="exam-foot"><a class="btn btn-ghost" href="lesson.html">رجوع للدرس</a><a class="btn" href="exam.html">امتحان تاني</a></div>';
+   +'<div class="exam-foot"><a class="btn btn-line" href="lesson.html">رجوع للدرس</a><a class="btn btn-solid" href="exam.html">امتحان تاني</a></div>';
   r.classList.add('on');r.scrollIntoView({behavior:'smooth',block:'start'});
 }
 </script>
