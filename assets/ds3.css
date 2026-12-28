@@ -131,6 +131,7 @@ p{margin:0}
 .ft-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,7vw,110px)}
 .ft-id{display:flex;align-items:center;gap:12px}
 .ft-id .bm{width:44px;height:44px;border:1px solid rgba(217,164,91,.5);display:grid;place-items:center;font-family:var(--display);font-size:20px;color:var(--gold)}
+.ft-id .ft-face{height:34px;width:auto;display:block;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
 .ft-id b{font-size:16.5px;font-weight:600}
 .ft-meta{margin-top:18px;display:grid;gap:7px;font-size:13px;color:var(--ink-3)}
 .ft-meta a{color:var(--ink-2);border-bottom:1px solid rgba(243,239,231,.18);padding-bottom:1px}
@@ -214,10 +215,10 @@ p{margin:0}
 
 /* footer: planet mark + hover */
 .ft-planet{display:inline-flex;align-items:center;gap:9px}
-.ft-planet .mk{width:26px;height:26px;flex:none;display:grid;place-items:center;border:1px solid rgba(217,164,91,.42);border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(217,164,91,.20),rgba(217,164,91,.03) 70%);transition:border-color 220ms,background 220ms}
-.ft-planet svg{width:15px;height:15px;color:var(--gold);opacity:1}
+.ft-planet .ek-mark{width:auto;height:18px;flex:none;display:block;filter:drop-shadow(0 0 8px rgba(150,110,255,.35));transition:transform 220ms var(--ease),filter 220ms}
+
 .ft-credit a.ft-planet{border-bottom:0;padding-bottom:0}
-.ft-planet:hover .mk{border-color:rgba(217,164,91,.75);background:radial-gradient(circle at 50% 45%,rgba(217,164,91,.32),rgba(217,164,91,.06) 70%)}
+.ft-planet:hover .ek-mark{transform:scale(1.12) rotate(-8deg);filter:drop-shadow(0 0 12px rgba(150,110,255,.55))}
 .ft-links a{position:relative}
 .ft-links a::after{content:'';position:absolute;inset-inline-start:0;bottom:-1px;width:0;height:1px;background:var(--gold);transition:width 260ms var(--ease)}
 .ft-links a:hover{color:#fff;background:rgba(217,164,91,.05);padding-inline-start:10px}
