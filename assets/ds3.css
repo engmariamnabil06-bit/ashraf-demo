@@ -244,3 +244,46 @@ p{margin:0}
   .tlx-item .tlx-fig{order:1}
   .tlx-item .tlx-body{order:2;margin-top:14px}
 }
+
+/* ---------- life on the dark ground ---------- */
+.btn{position:relative;transition:background 220ms var(--ease),color 220ms var(--ease),border-color 220ms var(--ease),transform 180ms var(--ease),box-shadow 260ms var(--ease)}
+.btn-solid:hover{box-shadow:0 14px 30px -14px rgba(217,164,91,.75),0 0 0 1px rgba(217,164,91,.35) inset}
+.btn-line:hover{background:rgba(243,239,231,.06);box-shadow:0 12px 26px -18px #000}
+.btn:active{transform:translateY(1px) scale(.994);box-shadow:none}
+.tl-tab{transition:background 200ms var(--ease),color 200ms var(--ease),border-color 200ms var(--ease),transform 180ms var(--ease)}
+.tl-tab:hover{border-color:rgba(217,164,91,.55);color:var(--gold-2);transform:translateY(-1px)}
+.tl-tab.on:hover{color:#120C03;transform:none}
+.gcard{transition:transform 420ms var(--ease),box-shadow 420ms var(--ease)}
+.gcard:hover{transform:translateY(-5px);box-shadow:0 34px 60px -42px #000}
+.gcard b{transition:color 220ms}
+.gcard:hover b{color:var(--gold-2)}
+.gcard .gl{display:block;width:24px;height:1px;background:var(--gold);margin-top:10px;transition:width 420ms var(--ease)}
+.gcard:hover .gl{width:56px}
+.scard{position:relative;transition:border-color 220ms,transform 320ms var(--ease),background 320ms}
+.scard:hover{transform:translateY(-4px);background:#0E1314}
+.scard .ar{position:absolute;inset-inline-start:20px;bottom:18px;color:var(--gold);opacity:0;transform:translateX(8px);transition:opacity 260ms,transform 320ms var(--ease)}
+.scard:hover .ar{opacity:1;transform:none}
+.tlx-fig{transition:border-color 320ms,box-shadow 320ms}
+.tlx-item:hover .tlx-fig{border-color:rgba(217,164,91,.4);box-shadow:0 26px 50px -40px #000}
+.tlx-node i{transition:background 320ms,transform 320ms var(--ease),box-shadow 320ms}
+.tlx-item:hover .tlx-node i{transform:scale(1.35)}
+.ft-links a:active{padding-inline-start:4px}
+.ft-ico:active{transform:translateY(1px)}
+@media (prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(20px);transition:opacity 760ms var(--ease),transform 760ms var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .hero-bg{animation:drift 30s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.11) translate3d(-1.6%,-1.2%,0)}}
+  .hero-rail span{animation:fadeIn 900ms var(--ease) both}
+  .hero-rail span:nth-child(1){animation-delay:.35s}
+  .hero-rail span:nth-child(2){animation-delay:.45s}
+  .hero-rail span:nth-child(3){animation-delay:.55s}
+  .hero-rail span:nth-child(4){animation-delay:.65s}
+  .hero-rail span:nth-child(5){animation-delay:.75s}
+  @keyframes fadeIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+  .tlx-node i{animation:pulse 4.5s ease-in-out infinite}
+  .tlx-item:nth-child(2) .tlx-node i{animation-delay:.8s}
+  .tlx-item:nth-child(3) .tlx-node i{animation-delay:1.6s}
+  .tlx-item:nth-child(4) .tlx-node i{animation-delay:2.4s}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 6px var(--bg)}50%{box-shadow:0 0 0 6px var(--bg),0 0 16px rgba(217,164,91,.45)}}
+}
