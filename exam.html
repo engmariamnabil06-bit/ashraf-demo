@@ -7,7 +7,7 @@
 <meta name="description" content="امتحان على الدرس الأول من منهج أولى ثانوي: خمسة أسئلة، عشر دقايق، تصحيح فوري ومراجعة لكل سؤال.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/ds3.css?v=23">
+<link rel="stylesheet" href="assets/ds3.css?v=24">
 </head>
 <body id="top">
 
@@ -121,7 +121,7 @@ function paint(){
   const w=$('#qwrap');w.innerHTML='';
   Q.forEach((q,qi)=>{
     const d=document.createElement('div');d.className='qcard'+(ans[qi]>-1?' done':'');
-    d.innerHTML='<div class="qh"><span class="qn">سؤال '+ar(qi+1)+'</span><span class="eb-count">'+(ans[qi]>-1?'تم':'—')+'</span></div><div class="qt">'+q.t+'</div><div class="opts">'+q.o.map((o,oi)=>'<div class="opt'+(ans[qi]===oi?' sel':'')+'" data-q="'+qi+'" data-o="'+oi+'"><span class="k">'+'ABCD'[oi]+'</span><span>'+o+'</span></div>').join('')+'</div>';
+    d.innerHTML='<div class="qh"><span class="qn">سؤال '+ar(qi+1)+'</span><span class="qstate'+(ans[qi]>-1?' done':'')+'">'+(ans[qi]>-1?'تم':'مش مجاوب')+'</span></div><div class="qt">'+q.t+'</div><div class="opts">'+q.o.map((o,oi)=>'<div class="opt'+(ans[qi]===oi?' sel':'')+'" data-q="'+qi+'" data-o="'+oi+'"><span class="k">'+'ABCD'[oi]+'</span><span>'+o+'</span></div>').join('')+'</div>';
     w.appendChild(d);
   });
   w.querySelectorAll('.opt').forEach(el=>el.addEventListener('click',()=>{

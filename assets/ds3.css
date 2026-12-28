@@ -369,6 +369,8 @@ p{margin:0}
 .qcard{border:1px solid var(--line-2);background:var(--bg-2);padding:clamp(18px,2.4vw,26px);margin-bottom:14px;scroll-margin-top:100px}
 .qcard .qh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .qcard .qn{font-family:var(--display);color:var(--gold);font-size:14px}
+.qcard .qstate{font-size:11.5px;letter-spacing:.04em;color:rgba(243,239,231,.34);border:1px solid rgba(243,239,231,.13);padding:3px 9px;transition:color 200ms,border-color 200ms,background 200ms}
+.qcard .qstate.done{color:var(--gold);border-color:rgba(217,164,91,.5);background:rgba(217,164,91,.08)}
 .qcard .qt{font-size:16px;line-height:1.85;color:#fff}
 .qcard.done{border-color:rgba(217,164,91,.28)}
 .qcard .opt{border-radius:0}
