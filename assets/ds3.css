@@ -157,8 +157,10 @@ p{margin:0}
 .ft-legal{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .ft-legal a{color:var(--ink-3)}
 .ft-legal a:hover{color:var(--ink-2)}
-.ft-credit{display:flex;align-items:center;gap:8px;direction:ltr}
+.ft-credit{display:flex;flex-direction:column;align-items:flex-end;gap:11px;direction:ltr;width:100%}
 .ft-credit a{color:var(--ink-2);border-bottom:1px solid rgba(243,239,231,.16);padding-bottom:1px}
+.ft-credit .ft-face{height:40px;width:auto;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.ft-credit .ft-name{font-size:12.5px;letter-spacing:.02em}
 
 @media (max-width:980px){
   .topwrap{position:relative}
