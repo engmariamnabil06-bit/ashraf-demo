@@ -170,7 +170,11 @@ p{margin:0}
   .hero{padding-top:32px;min-height:clamp(560px,80vh,760px)}
   .hero-in{grid-template-columns:1fr}
   .hero-rail{display:none}
-  .navlinks{display:none}
+  .nav{height:auto}
+  .nav-in{flex-wrap:wrap}
+  .navlinks{order:3;flex:0 0 100%;display:flex;gap:20px;overflow-x:auto;padding:11px 2px 3px;margin-top:11px;border-top:1px solid var(--line-2);font-size:13.5px;scrollbar-width:none;-ms-overflow-style:none}
+  .navlinks::-webkit-scrollbar{display:none}
+  .navlinks a{white-space:nowrap;padding-bottom:2px}
   .gcards{grid-template-columns:1fr}
   .mgrid,.teacher-in,.ft-in{grid-template-columns:1fr}
   .screens{grid-template-columns:1fr 1fr}
