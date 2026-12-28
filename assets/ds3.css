@@ -28,7 +28,7 @@ p{margin:0}
 .nav{position:relative;height:var(--nav-h);display:flex;align-items:center;margin-top:16px}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:10px 12px;border:1px solid var(--line);background:rgba(7,9,10,.62);backdrop-filter:blur(16px) saturate(120%);box-shadow:0 18px 40px rgba(0,0,0,.4)}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
-.brand .bm{width:40px;height:40px;border-radius:2px;border:1px solid rgba(217,164,91,.5);display:grid;place-items:center;font-family:var(--display);font-size:19px;color:var(--gold);flex:none}
+.brand .bm{width:40px;height:40px;object-fit:contain;display:block;flex:none;filter:drop-shadow(0 3px 9px rgba(0,0,0,.5))}
 .brand b{display:block;font-size:15px;font-weight:600;line-height:1.35}
 .brand small{display:block;font-size:12px;color:var(--ink-3);line-height:1.4}
 .navlinks{display:flex;align-items:center;gap:26px;font-size:14.5px;color:var(--ink-2)}
@@ -157,9 +157,11 @@ p{margin:0}
 .ft-legal{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .ft-legal a{color:var(--ink-3)}
 .ft-legal a:hover{color:var(--ink-2)}
-.ft-credit{display:flex;flex-direction:column;align-items:flex-end;gap:11px;direction:ltr;width:100%}
+.ft-credit{display:flex;flex-direction:column;align-items:flex-end;gap:11px;width:100%;direction:ltr}
+.ft-who{display:flex;align-items:center;gap:12px}
+.ft-who b{font-size:16.5px;font-weight:600;color:var(--ink)}
 .ft-credit a{color:var(--ink-2);border-bottom:1px solid rgba(243,239,231,.16);padding-bottom:1px}
-.ft-credit .ft-face{height:40px;width:auto;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.ft-credit .ft-face{height:40px;width:auto;display:block;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
 .ft-credit .ft-name{font-size:12.5px;letter-spacing:.02em}
 
 @media (max-width:980px){
@@ -483,4 +485,4 @@ a.erow:hover b{color:var(--gold-2)}
 .exam-intro{position:relative;overflow:hidden;background-image:linear-gradient(to left,rgba(5,7,8,.97) 12%,rgba(5,7,8,.78) 62%,rgba(5,7,8,.55)),url(photos/cairo.jpg);background-size:cover;background-position:center 42%}
 .exam-intro h2,.exam-intro p,.exam-intro .eyebrow,.exam-intro .exam-facts,.exam-intro .btn{position:relative;z-index:2}
 .exam-intro::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 8% 90%,rgba(217,164,91,.16),transparent 55%);pointer-events:none}
-.auth-mark{display:inline-grid;place-items:center;width:46px;height:46px;border:1px solid rgba(217,164,91,.4);font-family:var(--display);font-size:22px;color:var(--gold);margin-bottom:16px}
+.auth-mark{display:block;width:56px;height:56px;object-fit:contain;margin-bottom:16px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
