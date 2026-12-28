@@ -99,6 +99,7 @@ p{margin:0}
 .qfig{position:relative;overflow:hidden;min-height:420px;display:flex;align-items:flex-end;background:#0A0D0E}
 .qfig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .qfig::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(5,7,8,.95),rgba(5,7,8,.35))}
+.qfig .qcap{position:relative;z-index:2;margin:0;padding:clamp(18px,2.4vw,26px);font-size:13px;letter-spacing:.02em;color:rgba(243,239,231,.8)}
 .qfig blockquote{position:relative;z-index:2;margin:0;padding:clamp(22px,3vw,34px);font-family:var(--display);font-size:clamp(24px,2.6vw,34px);line-height:1.55;color:#fff}
 .qfig cite{display:block;margin-top:12px;font-family:var(--font);font-style:normal;font-size:12.5px;color:rgba(243,239,231,.6)}
 
@@ -204,15 +205,19 @@ p{margin:0}
 .tlx-item .tlx-node{grid-column:2;grid-row:1}
 
 /* portrait space */
-.pframe{position:relative;overflow:hidden;aspect-ratio:4/5;max-width:360px;border:1px solid rgba(217,164,91,.28);background:
+.pframe-wrap{margin:0;max-width:340px}
+.pframe{position:relative;overflow:hidden;aspect-ratio:1/1.04;max-width:340px;border:1px solid rgba(217,164,91,.28);background:
   radial-gradient(ellipse at 50% 18%,rgba(217,164,91,.14),transparent 60%),linear-gradient(180deg,#0B0F10,#050708)}
-.pframe::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(5,7,8,.85),rgba(5,7,8,0) 55%)}
-.pframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:saturate(.92) contrast(1.03)}
-.pframe .pf-cap{position:absolute;z-index:2;inset-inline:0;bottom:0;padding:16px 18px;font-size:12px;letter-spacing:.02em;color:rgba(243,239,231,.72);border-top:1px solid rgba(217,164,91,.22)}
+.pframe::after{content:'';position:absolute;inset-inline:0;bottom:0;height:26%;background:linear-gradient(to top,rgba(5,7,8,.72),rgba(5,7,8,0));pointer-events:none}
+.pframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:saturate(.94) contrast(1.04) drop-shadow(0 22px 44px rgba(0,0,0,.6))}
+.pframe .pf-cap,.pf-cap{display:block;margin-top:12px;font-size:12.5px;letter-spacing:.02em;color:rgba(243,239,231,.62);padding:0 2px}
 
 /* footer: planet mark + hover */
-.ft-planet{display:inline-flex;align-items:center;gap:7px}
-.ft-planet svg{width:15px;height:15px;color:var(--gold);opacity:.9}
+.ft-planet{display:inline-flex;align-items:center;gap:9px}
+.ft-planet .mk{width:26px;height:26px;flex:none;display:grid;place-items:center;border:1px solid rgba(217,164,91,.42);border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(217,164,91,.20),rgba(217,164,91,.03) 70%);transition:border-color 220ms,background 220ms}
+.ft-planet svg{width:15px;height:15px;color:var(--gold);opacity:1}
+.ft-credit a.ft-planet{border-bottom:0;padding-bottom:0}
+.ft-planet:hover .mk{border-color:rgba(217,164,91,.75);background:radial-gradient(circle at 50% 45%,rgba(217,164,91,.32),rgba(217,164,91,.06) 70%)}
 .ft-links a{position:relative}
 .ft-links a::after{content:'';position:absolute;inset-inline-start:0;bottom:-1px;width:0;height:1px;background:var(--gold);transition:width 260ms var(--ease)}
 .ft-links a:hover{color:#fff;background:rgba(217,164,91,.05);padding-inline-start:10px}

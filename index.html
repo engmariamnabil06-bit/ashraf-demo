@@ -7,7 +7,11 @@
 <meta name="description" content="منصة أحمد أشرف للتاريخ والجغرافيا للمرحلة الثانوية بسوهاج: منهج مرتب على خط زمني، دروس وملازم، امتحانات بتصحيح فوري، ومتابعة تقدم الطالب.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/ds3.css?v=24">
+<link rel="stylesheet" href="assets/ds3.css?v=26">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/icon-180.png">
+<meta name="theme-color" content="#0A0D0E">
 </head>
 <body id="top">
 
@@ -37,7 +41,7 @@
   <div class="wrap hero-in">
     <div class="hero-copy">
       <span class="hero-kicker">تاريخ وجغرافيا · المرحلة الثانوية · سوهاج</span>
-      <h1>التاريخ مش معقد…<br>المهم <em>مين بيشرحه لك</em></h1>
+      <h1>منهج كامل في<br><em>التاريخ والجغرافيا</em></h1>
       <p class="hero-brand">سلطان التاريخ والجغرافيا بسوهاج — أحمد أشرف</p>
       <p class="hero-lede">المنهج كله على خط زمني واحد: من حضارة مصر القديمة لحد الجغرافيا السياسية. شرح بيبسّط أعقد النقاط، وأفكار الأسئلة بتتحل خطوة بخطوة لحد الدرجة النهائية.</p>
       <div class="hero-cta">
@@ -134,9 +138,7 @@
       </div>
       <figure class="qfig" style="margin:0">
         <img src="assets/photos/temple-2.jpg" alt="">
-        <blockquote>«التاريخ مش مجرد مادة.. دي فهم وتحليل!»
-          <cite>من كلام الأستاذ على صفحته</cite>
-        </blockquote>
+        <p class="qcap">صورة من الدرس الأول — حضارة مصر القديمة</p>
       </figure>
     </div>
   </div>
@@ -160,10 +162,12 @@
 <section class="teacher" id="teacher">
   <div class="teacher-bg"></div>
   <div class="wrap teacher-in">
-    <div class="pframe">
-      <img src="assets/photos/ashraf-portrait.jpg" alt="أحمد أشرف" width="720" height="732">
-      <span class="pf-cap">أحمد أشرف — سلطان التاريخ والجغرافيا بسوهاج</span>
-    </div>
+    <figure class="pframe-wrap">
+      <div class="pframe">
+        <img src="assets/photos/ashraf-portrait-cut.png" alt="أحمد أشرف" width="780" height="741">
+      </div>
+      <figcaption class="pf-cap">أحمد أشرف — سلطان التاريخ والجغرافيا بسوهاج</figcaption>
+    </figure>
     <div class="tinfo">
       <span class="eyebrow">عن الأستاذ</span>
       <h2>أحمد أشرف — سلطان التاريخ والجغرافيا بسوهاج</h2>
@@ -187,7 +191,7 @@
       <div>
         <div class="ft-id"><span class="bm">س</span><b>أحمد أشرف</b></div>
         <div class="ft-meta">
-          <span class="ft-credit">منصة من <a class="ft-planet" href="https://edukova-ten.vercel.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><ellipse cx="12" cy="12" rx="10.5" ry="4" transform="rotate(-22 12 12)"/></svg>Edukova</a>، أنشئ بواسطة <a href="https://mariamnabilawad.vercel.app/" target="_blank" rel="noopener">Mariam Nabil Awad</a></span>
+          <span class="ft-credit">منصة من <a class="ft-planet" href="https://edukova-ten.vercel.app" target="_blank" rel="noopener"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><ellipse cx="12" cy="12" rx="10.5" ry="4" transform="rotate(-22 12 12)"/></svg></span>Edukova</a>، أنشئ بواسطة <a href="https://mariamnabilawad.vercel.app/" target="_blank" rel="noopener">Mariam Nabil Awad</a></span>
         </div>
         <div class="ft-follow">
           <span class="k">تابع</span>
@@ -233,11 +237,22 @@
 </script>
 <script>
 (function(){
-  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var els=document.querySelectorAll('.sec-head, .tlx-item, .gcard, .scard, .mlist li, .teacher-in > *, .ft-in > *');
-  els.forEach(function(e){e.classList.add('rv')});
-  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08,rootMargin:'0px 0px -6% 0px'});
-  els.forEach(function(e){io.observe(e)});
+  var SEL='.sec-head, .tlx-item, .gcard, .scard, .mlist li, .teacher-in > *, .ft-in > *';
+  var els=[].slice.call(document.querySelectorAll(SEL));
+  function revealAll(){els.forEach(function(e){e.classList.add('in')});}
+  try{
+    if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){revealAll();return;}
+    els.forEach(function(e){e.classList.add('rv')});
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<vh*1.05&&r.bottom>-40){e.classList.add('in')}});
+    try{
+      var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');try{io.unobserve(x.target)}catch(_){}}})},{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+      els.forEach(function(e){io.observe(e)});
+    }catch(err){revealAll();return;}
+    setTimeout(revealAll,1200);
+    window.addEventListener('load',function(){setTimeout(revealAll,600)});
+    document.addEventListener('visibilitychange',function(){revealAll()});
+  }catch(e){revealAll();}
 })();
 </script>
 </body>
