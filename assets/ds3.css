@@ -222,8 +222,8 @@ p{margin:0}
 .pframe .pf-cap,.pf-cap{display:block;margin-top:12px;font-size:12.5px;letter-spacing:.02em;color:rgba(243,239,231,.62);padding:0 2px}
 
 /* footer: planet mark + hover */
-.ft-planet{display:inline-flex;align-items:center;gap:9px}
-.ft-planet .ek-mark{width:auto;height:18px;flex:none;display:block;filter:drop-shadow(0 0 8px rgba(150,110,255,.35));transition:transform 220ms var(--ease),filter 220ms}
+.ft-planet{display:inline-flex;align-items:center;gap:11px}
+.ft-planet .ek-mark{width:auto;height:22px;aspect-ratio:363/251;flex:none;display:block;overflow:visible;filter:drop-shadow(0 0 7px rgba(150,110,255,.38));transition:transform 220ms var(--ease),filter 220ms}
 
 .ft-credit a.ft-planet{border-bottom:0;padding-bottom:0}
 .ft-planet:hover .ek-mark{transform:scale(1.12) rotate(-8deg);filter:drop-shadow(0 0 12px rgba(150,110,255,.55))}
