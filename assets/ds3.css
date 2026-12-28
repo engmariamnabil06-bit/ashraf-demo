@@ -159,6 +159,9 @@ p{margin:0}
 .ft-credit a{color:var(--ink-2);border-bottom:1px solid rgba(243,239,231,.16);padding-bottom:1px}
 
 @media (max-width:980px){
+  .topwrap{position:relative}
+  .nav{margin-top:0}
+  .hero{padding-top:32px;min-height:clamp(560px,80vh,760px)}
   .hero-in{grid-template-columns:1fr}
   .hero-rail{display:none}
   .navlinks{display:none}
