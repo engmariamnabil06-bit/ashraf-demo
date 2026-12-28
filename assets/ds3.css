@@ -486,3 +486,16 @@ a.erow:hover b{color:var(--gold-2)}
 .exam-intro h2,.exam-intro p,.exam-intro .eyebrow,.exam-intro .exam-facts,.exam-intro .btn{position:relative;z-index:2}
 .exam-intro::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 8% 90%,rgba(217,164,91,.16),transparent 55%);pointer-events:none}
 .auth-mark{display:block;width:56px;height:56px;object-fit:contain;margin-bottom:16px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
+
+/* sample-data panel (labelled illustrative rows) */
+.smp-tag{display:inline-block;margin-inline-start:8px;padding:3px 8px;border:1px dashed rgba(217,164,91,.55);color:var(--gold);font-family:var(--sans,system-ui,sans-serif);font-size:10.5px;letter-spacing:.04em;font-weight:500;vertical-align:middle}
+.smp-note{font-size:12px;line-height:1.8;color:var(--ink-3);margin:4px 0 14px}
+.smp{border:1px dashed rgba(243,239,231,.16);padding:4px 13px 10px;background:repeating-linear-gradient(135deg,rgba(217,164,91,.05) 0 7px,transparent 7px 15px)}
+.smp-row{padding:12px 0;border-top:1px solid var(--line-2)}
+.smp-row:first-child{border-top:0}
+.smp-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.smp-top b{font-size:13.5px;font-weight:600;color:#fff}
+.smp-sc{font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums}
+.smp-bar{height:5px;margin-top:8px;background:rgba(243,239,231,.1);overflow:hidden}
+.smp-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+.smp-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:11px;color:rgba(243,239,231,.45)}
