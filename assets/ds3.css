@@ -541,8 +541,5 @@ a.erow:hover b{color:var(--gold-2)}
 @media(max-width:980px){
   .ft-in{grid-template-columns:1fr}
   .ft-cols,.ft-brandcol{order:0}
-  .ft-brandcol{justify-self:stretch;text-align:right;width:auto}
-  .ft-id{flex-direction:row}
-  .ft-credit{align-items:flex-start}
-  .ft-row{flex-direction:row;text-align:right}
+  .ft-brandcol{justify-self:stretch;width:auto}
 }
