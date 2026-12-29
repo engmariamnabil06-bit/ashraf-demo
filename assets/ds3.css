@@ -222,7 +222,7 @@ p{margin:0}
 .pframe .pf-cap,.pf-cap{display:block;margin-top:12px;font-size:12.5px;letter-spacing:.02em;color:rgba(243,239,231,.62);padding:0 2px}
 
 /* footer: planet mark + hover */
-.ft-planet{display:inline-flex;align-items:center;gap:11px}
+.ft-planet{display:inline-flex;align-items:center;gap:11px;direction:ltr;unicode-bidi:isolate}
 .ft-planet .ek-mark{width:auto;height:26px;aspect-ratio:363/251;flex:none;display:block;overflow:visible;filter:drop-shadow(0 0 7px rgba(150,110,255,.38));transition:transform 220ms var(--ease),filter 220ms}
 
 .ft-credit a.ft-planet{border-bottom:0;padding-bottom:0}
@@ -508,7 +508,7 @@ a.erow:hover b{color:var(--gold-2)}
 .ft-in{grid-template-columns:minmax(0,1fr) minmax(0,1.42fr);gap:clamp(30px,5vw,74px);align-items:start}
 .ft-brandcol{max-width:400px}
 .ft-id{display:flex;align-items:center;gap:14px}
-.ft-id .ft-face{height:clamp(50px,3.6vw,56px);width:auto;display:block;flex:none;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
+.ft-id .ft-face{height:clamp(60px,5vw,64px);width:auto;display:block;flex:none;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
 .ft-wordmark{font-family:var(--display);font-size:23px;font-weight:700;letter-spacing:.01em;color:var(--ink);line-height:1}
 .ft-tag{margin:16px 0 0;font-size:13.5px;line-height:1.75;color:var(--ink-3)}
 .ft-credit{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin-top:15px;width:auto;direction:rtl}
