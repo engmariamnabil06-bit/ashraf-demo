@@ -155,5 +155,6 @@
 <script>
 document.querySelectorAll('.track i').forEach(function(el){var w=el.style.width;el.style.width='0';setTimeout(function(){el.style.width=w},250)});
 </script>
+<script>addEventListener("load",function(){var h=location.hash;if(h&&h.length>1){document.querySelectorAll(".langsw a").forEach(function(a){a.setAttribute("href",a.getAttribute("href").split("#")[0]+h)})}})</script>
 </body>
 </html>
