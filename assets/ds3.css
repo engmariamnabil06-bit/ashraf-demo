@@ -554,3 +554,13 @@ a.erow:hover b{color:var(--gold-2)}
   .nav-in{gap:12px}
   .ft-word{font-size:11vw;letter-spacing:0}
 }
+
+/* language switch */
+.langsw{display:inline-flex;align-items:center;border:1px solid rgba(243,239,231,.22);border-radius:999px;height:34px;padding:2px;direction:ltr;flex:0 0 auto}
+.langsw span,.langsw a{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 11px;border-radius:999px;font-size:12px;letter-spacing:.02em;font-weight:600;line-height:1;color:rgba(243,239,231,.55);text-decoration:none;white-space:nowrap}
+.langsw .cur{background:rgba(217,164,91,.18);color:var(--gold-2,#D9A45B)}
+.langsw a:hover{color:#F3EFE7}
+@media(max-width:560px){
+  .langsw{height:30px;padding:2px}
+  .langsw span,.langsw a{height:24px;padding:0 8px;font-size:11px}
+}
