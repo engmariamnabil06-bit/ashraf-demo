@@ -223,7 +223,7 @@ p{margin:0}
 
 /* footer: planet mark + hover */
 .ft-planet{display:inline-flex;align-items:center;gap:11px}
-.ft-planet .ek-mark{width:auto;height:22px;aspect-ratio:363/251;flex:none;display:block;overflow:visible;filter:drop-shadow(0 0 7px rgba(150,110,255,.38));transition:transform 220ms var(--ease),filter 220ms}
+.ft-planet .ek-mark{width:auto;height:26px;aspect-ratio:363/251;flex:none;display:block;overflow:visible;filter:drop-shadow(0 0 7px rgba(150,110,255,.38));transition:transform 220ms var(--ease),filter 220ms}
 
 .ft-credit a.ft-planet{border-bottom:0;padding-bottom:0}
 .ft-planet:hover .ek-mark{transform:scale(1.12) rotate(-8deg);filter:drop-shadow(0 0 12px rgba(150,110,255,.55))}
