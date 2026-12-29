@@ -1,9 +1,9 @@
 /* ============ Ahmed Ashraf — history & geography platform ============ */
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 :root{
   --bg:#07090A; --bg-2:#0C1012; --ink:#F3EFE7; --ink-2:rgba(243,239,231,.72); --ink-3:rgba(243,239,231,.48);
   --gold:#D9A45B; --gold-2:#EFC98C; --line:rgba(243,239,231,.10); --line-2:rgba(243,239,231,.07);
-  --display:'Amiri',serif; --font:'Cairo',system-ui,sans-serif;
+  --display:'Playfair Display',Georgia,serif; --font:'Inter',system-ui,sans-serif;
   --wrap:1240px; --nav-h:74px; --ease:cubic-bezier(.22,.61,.36,1);
 }
 *{box-sizing:border-box}
@@ -45,7 +45,7 @@ p{margin:0}
 .hero-copy{max-width:660px}
 .hero-kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.2em;color:var(--gold)}
 .hero-kicker::before{content:'';width:28px;height:1px;background:var(--gold);opacity:.7}
-.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,5.4vw,74px);line-height:1.24;margin-top:18px;color:#fff;text-wrap:balance}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,4.1vw,56px);line-height:1.18;margin-top:18px;color:#fff;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero-brand{margin-top:18px;font-family:var(--display);font-size:clamp(19px,1.7vw,24px);color:rgba(243,239,231,.86)}
 .hero-lede{margin-top:18px;font-size:clamp(15px,1.1vw,17.5px);color:var(--ink-2);max-width:560px;line-height:1.95}
@@ -152,7 +152,7 @@ p{margin:0}
 .ft-links a:last-child{border-bottom:1px solid var(--line-2)}
 .ft-links a:hover{color:var(--gold-2);padding-inline-start:6px}
 .ft-links a svg{width:14px;height:14px;opacity:.4}
-.ft-word{margin-top:clamp(28px,4vw,48px);font-family:var(--display);font-weight:700;font-size:clamp(58px,14vw,190px);line-height:.8;color:rgba(243,239,231,.045);white-space:nowrap;text-align:center;user-select:none;overflow:hidden;margin-bottom:-.1em}
+.ft-word{margin-top:clamp(24px,3.4vw,42px);font-family:var(--display);font-weight:700;font-size:clamp(34px,8.6vw,118px);line-height:.8;color:rgba(243,239,231,.045);white-space:nowrap;text-align:center;user-select:none;overflow:hidden;margin-bottom:-.1em}
 .ft-bot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:clamp(18px,2.4vw,30px);padding:20px 0 26px;border-top:1px solid var(--line-2);font-size:12.5px;color:var(--ink-3)}
 .ft-legal{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .ft-legal a{color:var(--ink-3)}
@@ -182,7 +182,7 @@ p{margin:0}
 }
 @media (max-width:560px){
   .screens{grid-template-columns:1fr}
-  .hero h1{font-size:clamp(30px,8.6vw,44px)}
+  .hero h1{font-size:clamp(28px,7.6vw,40px)}
   .tl-list{padding-inline-start:26px}
   .tl-item{grid-template-columns:1fr}
   .ft-word{font-size:clamp(48px,15vw,86px)}
@@ -473,6 +473,7 @@ a.erow:hover b{color:var(--gold-2)}
 
 /* band composition: text + side meta */
 .hero-band .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(18px,3vw,44px)}
+.hero-band .crumb{grid-column:1/-1}
 .btext{min-width:0}
 .bmeta{display:grid;gap:6px;padding-bottom:8px}
 .bmeta .bl{font-size:11.5px;letter-spacing:.16em;color:rgba(243,239,231,.55)}
@@ -511,7 +512,7 @@ a.erow:hover b{color:var(--gold-2)}
 .ft-id .ft-face{height:clamp(60px,5vw,64px);width:auto;display:block;flex:none;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
 .ft-wordmark{font-family:var(--display);font-size:23px;font-weight:700;letter-spacing:.01em;color:var(--ink);line-height:1}
 .ft-tag{margin:16px 0 0;font-size:13.5px;line-height:1.75;color:var(--ink-3)}
-.ft-credit{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin-top:15px;width:auto;direction:rtl}
+.ft-credit{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin-top:15px;width:auto;direction:ltr}
 .ft-credit a{direction:ltr}
 .ft-credit .ft-name{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;letter-spacing:.02em}
 .ft-credit .ft-name svg{width:12px;height:12px;opacity:.75;transition:transform 200ms var(--ease)}
@@ -532,14 +533,23 @@ a.erow:hover b{color:var(--gold-2)}
 }
 
 /* ---- footer halves swapped: identity block on the left, link columns on the right ---- */
-.ft-in{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr)}
-.ft-cols{order:1}
-.ft-brandcol{order:2;text-align:left;justify-self:end;width:min(400px,100%)}
-.ft-id{flex-direction:row-reverse}
-.ft-credit{align-items:flex-end}
-.ft-row{flex-direction:row-reverse;text-align:left}
+.ft-in{grid-template-columns:minmax(0,1fr) minmax(0,1.42fr)}
+.ft-cols{order:2}
+.ft-brandcol{order:1;text-align:left;justify-self:start;width:min(400px,100%)}
+.ft-id{flex-direction:row}
+.ft-credit{align-items:flex-start}
+.ft-row{flex-direction:row;text-align:left}
 @media(max-width:980px){
   .ft-in{grid-template-columns:1fr}
   .ft-cols,.ft-brandcol{order:0}
   .ft-brandcol{justify-self:stretch;width:auto}
+}
+
+/* English mobile nav: keep every link visible, tighten the bar */
+@media(max-width:560px){
+  .navlinks{flex-wrap:wrap;overflow-x:visible;gap:8px 16px;font-size:12.5px;padding-top:9px}
+  .brand small{display:none}
+  .brand b{font-size:14.5px}
+  .nav .btn{height:38px;padding:0 14px;font-size:13px;margin-inline-start:auto}
+  .nav-in{gap:12px}
 }
