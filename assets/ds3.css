@@ -530,3 +530,19 @@ a.erow:hover b{color:var(--gold-2)}
   .ft-links a{font-size:13.5px;padding:12px 0}
   .ft-wordmark{font-size:21px}
 }
+
+/* ---- footer halves swapped: identity block on the left, link columns on the right ---- */
+.ft-in{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr)}
+.ft-cols{order:1}
+.ft-brandcol{order:2;text-align:left;justify-self:end;width:min(400px,100%)}
+.ft-id{flex-direction:row-reverse}
+.ft-credit{align-items:flex-end}
+.ft-row{flex-direction:row-reverse;text-align:left}
+@media(max-width:980px){
+  .ft-in{grid-template-columns:1fr}
+  .ft-cols,.ft-brandcol{order:0}
+  .ft-brandcol{justify-self:stretch;text-align:right;width:auto}
+  .ft-id{flex-direction:row}
+  .ft-credit{align-items:flex-start}
+  .ft-row{flex-direction:row;text-align:right}
+}
