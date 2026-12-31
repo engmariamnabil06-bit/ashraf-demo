@@ -61,7 +61,7 @@
       <div class="dmain">
         <div class="panel">
           <h3>اعمل امتحان</h3>
-          <p class="smp-note" style="margin:-6px 0 14px">ارفع مادتك أو اختار الوحدة، والامتحان بيتولّد منها وبينزل في قايمة امتحاناتك جاهز يتفتح للطلبة.</p>
+          <p class="smp-note" style="margin:-6px 0 14px">ارفع مادتك (PDF أو Word أو صورة صفحة)، والامتحان بيتولّد من محتواها وبينزل في قايمة امتحاناتك.</p>
           <form class="form-grid" id="exform" novalidate>
             <div class="field full"><label for="t">اسم الامتحان</label><input id="t" placeholder="اكتب اسم الامتحان، مثال: امتحان الدرس الأول" required><span class="fld-err" id="terr" hidden style="color:#E08A6B;font-size:13px;margin-top:6px;display:block">اكتب اسم الامتحان الأول</span></div>
             <div class="field"><label for="g">الصف</label><select id="g"><option>أولى ثانوي</option><option>تانية ثانوي</option><option>تالتة ثانوي</option></select></div>
@@ -74,7 +74,7 @@
                 <input type="file" id="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.heic">
                 <div class="up-in">
                   <span class="up-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
-                  <span class="up-txt"><b>اختار ملف من جهازك</b><small>PDF · Word · صورة صفحة — الديمو مش بيقرا الملف، بيعرض الشكل بس</small></span>
+                  <span class="up-txt"><b>اختار ملف من جهازك</b><small>PDF · Word · صورة صفحة — لحد ٣ ميجا</small></span>
                 </div>
               </div>
               <div class="up-file" id="fname" hidden>
@@ -84,13 +84,12 @@
                 <button type="button" class="up-x" id="fclear" aria-label="شيل الملف">×</button>
               </div>
             </div>
-            <div class="full"><button class="btn btn-solid" type="submit">ولّد الامتحان</button></div>
+            <div class="full"><button class="btn btn-solid" type="submit" id="gobtn">ولّد الامتحان</button><p id="fmsg" hidden style="margin-top:10px;font-size:13.5px;line-height:1.7"></p></div>
           </form>
         </div>
 
         <div class="panel" id="genpanel" hidden>
-          <h3>الامتحان اللي اتولد <span class="smp-tag">ديمو ثابت</span></h3>
-          <p class="sim-note"><b>مفيش قراءة للملف ومفيش مكالمة AI:</b> الديمو ده ثابت، والأسئلة اللي تحت مكتوبة على الوحدة اللي اخترتها. الشكل ده هو نفسه اللي بيطلع لما المنصة تقرا ملفك وتولّد الأسئلة منه فعلاً.</p>
+          <h3>الامتحان اللي اتولد من ملفك</h3>
           <div class="gen-head">
             <div><b id="gtitle"></b><span class="gen-meta" id="gmeta"></span></div>
             <span class="gen-src" id="gsrc"></span>
@@ -256,29 +255,7 @@ function arNum(n){return String(n).replace(/[0-9]/g,function(d){return ARD[+d]})
 function toNum(s){return parseInt(String(s).replace(/[٠-٩]/g,function(d){return String(ARD.indexOf(d))}),10)}
 function $id(s){return document.getElementById(s)}
 function fmtSize(b){return b>=1048576?(b/1048576).toFixed(1)+' م.ب':Math.max(1,Math.round(b/1024))+' ك.ب'}
-var BANK={
-'حضارة مصر القديمة':[
- {t:'إيه اللي بيفسّر قيام الدولة المركزية في مصر القديمة؟',o:['كثرة الحروب مع الجيران','الاعتماد على فيضان النيل في زراعة منظمة','بُعد مصر عن طرق التجارة','قلة عدد السكان في الوادي'],a:1,e:'الفيضان هو اللي خلّى الزراعة منظمة، والزراعة المنظمة هي اللي احتاجت دولة تدير المية والأرض والعمل.'},
- {t:'عصر بناء الأهرامات بيرتبط بأنهي دولة؟',o:['الدولة القديمة','الدولة الوسطى','الدولة الحديثة','عصر الأسرات المبكر'],a:0,e:'الأهرامات من علامات الدولة القديمة، لما كانت الدولة المركزية قوية وعاصمتها منف.'},
- {t:'الكتابة المصرية القديمة اللي سجّلت بيها الدولة إدارتها وتاريخها اسمها إيه؟',o:['المسمارية','الهيروغليفية','الديموطيقية','الفينيقية'],a:1,e:'الهيروغليفية هي كتابة المصري القديم. المسمارية كانت في بلاد الرافدين، والفينيقية أبجدية تجارية.'},
- {t:'الدولة الحديثة امتازت بإيه؟',o:['انغلاق مصر على الوادي','امتداد النفوذ المصري وعصر المعابد الكبيرة','نقل العاصمة خارج مصر','إلغاء الجيش'],a:1,e:'الدولة الحديثة هي عصر الإمبراطورية: نفوذ ممتد، ومعابد كبيرة زي الكرنك وأبدوس.'},
- {t:'التحنيط بيدل على إيه عند المصري القديم؟',o:['معرفة بالجسم وطرق حفظه','اهتمامه بالتجارة بس','رفض فكرة البعث','قلة المواد المتاحة'],a:0,e:'التحنيط مش طقس وبس، هو معرفة تشريحية وعملية بحفظ الجسم، ومرتبط بعقيدته في البعث.'}
-],
-'حضارة بلاد العراق القديم':[
- {t:'مين أول من كتب بالكتابة المسمارية؟',o:['الرومان','السومريين','الفينيقيين','اليونانيين'],a:1,e:'المسمارية بدأت عند السومريين في جنوب بلاد الرافدين، وكانوا بيضغطوا القلم في الطين.'},
- {t:'قانون حمورابي بيرتبط بأنهي دولة؟',o:['سومر','أكاد','بابل','آشور'],a:2,e:'حمورابي كان ملك بابل في القرن الـ١٨ قبل الميلاد، وقانونه أشهر قوانين بلاد الرافدين.'},
- {t:'الفينيقيون اشتهروا بإيه؟',o:['بناء الأهرامات','تأسيس الجمهورية الرومانية','الكتابة المسمارية','التجارة البحرية ونشر الأبجدية'],a:3,e:'مدن فينيقيا زي صور وصيدا عاشت على التجارة، وأبجديتهم هي أصل الأبجديات اللي بعدها.'},
- {t:'الزقورة في بلاد الرافدين كانت إيه؟',o:['مقبرة ملكية','معبد على شكل مدرج','سوق المدينة','سور المدينة'],a:1,e:'الزقورة منصة معبد مدرجة، وهي المركز الديني للمدينة السومرية.'},
- {t:'حضارة بلاد الرافدين قامت بين أنهي نهرين؟',o:['النيل والأردن','السند والغانج','دجلة والفرات','الدانوب والراين'],a:2,e:'«بلاد الرافدين» معناها الأرض اللي بين النهرين: دجلة والفرات.'}
-],
-'حضارة اليونان والرومان':[
- {t:'كلمة «البوليس» في اليونان معناها إيه؟',o:['المعبد','الجيش','المدينة-الدولة','مجلس الشيوخ'],a:2,e:'البوليس هي المدينة-الدولة، وهي الوحدة السياسية اللي قامت عليها اليونان.'},
- {t:'مين اللي أسس مدينة الإسكندرية؟',o:['يوليوس قيصر','الإسكندر الأكبر','حمورابي','بريكليس'],a:1,e:'الإسكندر أسس المدينة سنة ٣٣١ ق.م، وبقت عاصمة مصر في عهد البطالمة.'},
- {t:'البطالمة كانوا جايين منين؟',o:['روما','بلاد فارس','فينيقيا','مقدونيا واليونان'],a:3,e:'البطالمة أسرة مقدونية يونانية حكمت مصر بعد الإسكندر.'},
- {t:'إيه من مظاهر العمارة الرومانية؟',o:['العقود والقباب','الزقورات','المسلات بس','بيوت الخشب'],a:0,e:'العقود والقبوات والقباب شالت عمارة الرومان، والخرسانة خلّتهم يغطوا مساحات واسعة.'},
- {t:'مصر بقت ولاية رومانية بعد أنهي معركة؟',o:['ماراثون','جاوجاميلا','زاما','أكتيوم (٣١ ق.م)'],a:3,e:'بعد أكتيوم سنة ٣١ ق.م وموت أنطوني وكليوباترا، بقت مصر ولاية رومانية سنة ٣٠ ق.م.'}
-]
-};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function attBlock(name,meta){
   var el=document.createElement('article');el.className='att-ex';
   el.innerHTML='<div class="att-head"><div class="att-ht"><b></b><span></span></div><span class="att-count"><b>٠</b> من <b>٥</b> سلّموا</span></div>'
@@ -293,10 +270,40 @@ function attBlock(name,meta){
 function genQ(list){
   var L=['أ','ب','ج','د'];
   return list.map(function(q,qi){
-    return '<div class="gen-q"><div class="gq-h"><span class="gq-n">سؤال '+arNum(qi+1)+'</span><span class="gq-t">'+q.t+'</span></div><div class="gen-opts">'
-     +q.o.map(function(o,oi){var ok=oi===q.a;return '<div class="gen-opt'+(ok?' ok':'')+'"><i>'+L[oi]+'</i><span>'+o+'</span>'+(ok?'<em class="gen-ok">الإجابة الصح</em>':'')+'</div>'}).join('')
-     +'</div><div class="gen-exp">'+q.e+'</div></div>';
+    return '<div class="gen-q"><div class="gq-h"><span class="gq-n">سؤال '+arNum(qi+1)+'</span><span class="gq-t">'+esc(q.text)+'</span></div><div class="gen-opts">'
+     +q.options.map(function(o,oi){var ok=oi===q.correctIndex;return '<div class="gen-opt'+(ok?' ok':'')+'"><i>'+L[oi]+'</i><span>'+esc(o)+'</span>'+(ok?'<em class="gen-ok">الإجابة الصح</em>':'')+'</div>'}).join('')
+     +'</div>'+(q.explanation?'<div class="gen-exp">'+esc(q.explanation)+'</div>':'')+'</div>';
   }).join('');
+}
+function setMsg(text,isErr){
+  var el=$id('fmsg');
+  if(!text){el.hidden=true;el.textContent='';return}
+  el.hidden=false;el.textContent=text;
+  el.style.color=isErr?'#E08A6B':'#D8CBB4';
+}
+function b64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1]||'')};r.onerror=rej;r.readAsDataURL(blob)})}
+function shrinkImage(f){return new Promise(function(res,rej){
+  var url=URL.createObjectURL(f),img=new Image();
+  img.onload=function(){
+    var max=1600,w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,s=Math.min(1,max/Math.max(w,h));
+    var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);
+    c.toBlob(function(b){b?res(b):rej(new Error('img'))},'image/jpeg',0.85);
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('img'))};
+  img.src=url;
+})}
+var MAXB=3.2*1024*1024;
+async function payloadFor(f){
+  var isImg=/^image\//.test(f.type)||/\.(png|jpe?g|webp|heic|heif)$/i.test(f.name);
+  if(isImg){
+    var blob;
+    try{blob=await shrinkImage(f)}catch(e){throw new Error('الصورة دي مش بتتقرا في المتصفح. حوّلها JPG أو ارفعها PDF.')}
+    return {fileName:f.name.replace(/\.[^.]+$/,'')+'.jpg',mime:'image/jpeg',data:await b64(blob)};
+  }
+  if(f.size>MAXB) throw new Error('الملف أكبر من ٣ ميجا. ارفع الجزء اللي عايز أسئلة منه، أو صوّر الصفحات وارفعها صور.');
+  return {fileName:f.name,mime:f.type||'',data:await b64(f)};
 }
 (function(){
   var inp=$id('file'),box=$id('upbox'),row=$id('fname');
@@ -304,38 +311,56 @@ function genQ(list){
     var f=inp.files&&inp.files[0];
     if(!f){row.hidden=true;box.classList.remove('has');return}
     var ext=(f.name.split('.').pop()||'').toUpperCase();
-    $id('fext').textContent=/^(PNG|JPG|JPEG|WEBP|HEIC)$/.test(ext)?'IMG':(ext.slice(0,4)||'FILE');
+    $id('fext').textContent=/^(PNG|JPG|JPEG|WEBP|HEIC|HEIF)$/.test(ext)?'IMG':(ext.slice(0,4)||'FILE');
     $id('fn').textContent=f.name;
     $id('fs').textContent=fmtSize(f.size);
     row.hidden=false;box.classList.add('has');
   });
   $id('fclear').addEventListener('click',function(){inp.value='';row.hidden=true;box.classList.remove('has')});
 })();
-$id('exform').addEventListener('submit',function(e){
+var BUSY=false;
+$id('exform').addEventListener('submit',async function(e){
   e.preventDefault();
-  var t=$id('t').value.trim(), g=$id('g').value, u=$id('u').value, n=$id('n').value, m=$id('m').value;
+  if(BUSY)return;
+  var t=$id('t').value.trim(),g=$id('g').value,u=$id('u').value,n=$id('n').value,m=$id('m').value;
   if(!t){$id('terr').hidden=false;$id('t').focus();return}
   $id('terr').hidden=true;
   var f=$id('file').files&&$id('file').files[0];
-  var src=f?('من ملف: '+f.name):('من وحدة: '+u);
-  var row=document.createElement('a');row.className='erow';row.href='exam.ar.html';
-  row.innerHTML='<b></b><span>'+n+' أسئلة · '+m+' · بيفتح على نموذج الدرس الأول</span>';
-  row.querySelector('b').textContent=t;
-  var list=$id('exlist');
-  list.insertBefore(row,list.firstChild);
-  var att=$id('att');
-  if(att)att.insertBefore(attBlock(t,src+' · '+n+' أسئلة · '+m),att.firstChild);
-  var qs=BANK[u]||[];
-  $id('gtitle').textContent=t;
-  $id('gmeta').textContent=g+' · '+u+' · '+arNum(qs.length)+' أسئلة معروضة · '+m;
-  $id('gsrc').textContent=src;
-  $id('gq').innerHTML=genQ(qs);
-  $id('ghint').textContent=(toNum(n)!==qs.length)?('الديمو فيه '+arNum(qs.length)+' أسئلة مكتوبة لكل وحدة، فالعرض بيطلع '+arNum(qs.length)+' سؤال. العدد اللي اخترته بيتطبّق لما الأسئلة تتولّد من الملف فعلاً.'):'';
-  var p=$id('genpanel');p.hidden=false;
-  p.scrollIntoView({behavior:'smooth',block:'start'});
-  $id('t').value='';
-  row.style.borderTop='1px solid rgba(217,164,91,.45)';
-  setTimeout(function(){row.style.borderTop='1px solid var(--line-2)'},1600);
+  if(!f){setMsg('ارفع ملف الأول: الأسئلة بتتولّد من مادتك انت، مش من بنك أسئلة جاهز.',true);$id('file').focus();return}
+  BUSY=true;
+  var btn=$id('gobtn'),label=btn.textContent;
+  btn.disabled=true;btn.textContent='بيقرا الملف وبيولّد…';
+  setMsg('بنقرا «'+f.name+'» وبنولّد '+n+' سؤال منها. ده بياخد من ٢٠ لـ٦٠ ثانية.',false);
+  try{
+    var payload=await payloadFor(f);
+    var res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      fileName:payload.fileName,mime:payload.mime,data:payload.data,count:toNum(n),lang:'ar',grade:g,unit:u,title:t
+    })});
+    var data=await res.json().catch(function(){return {}});
+    if(!res.ok||!data.questions||!data.questions.length)throw new Error(data.error||'التوليد ماحصلش. جرّب تاني.');
+    var qs=data.questions;
+    var row=document.createElement('a');row.className='erow';row.href='exam.ar.html';
+    row.innerHTML='<b></b><span>'+arNum(qs.length)+' أسئلة · '+m+'</span>';
+    row.querySelector('b').textContent=t;
+    var list=$id('exlist');list.insertBefore(row,list.firstChild);
+    var att=$id('att');
+    if(att)att.insertBefore(attBlock(t,'من ملف: '+f.name+' · '+arNum(qs.length)+' أسئلة · '+m),att.firstChild);
+    $id('gtitle').textContent=t;
+    $id('gmeta').textContent=g+' · '+u+' · '+arNum(qs.length)+' أسئلة · '+m;
+    $id('gsrc').textContent='من ملف: '+f.name;
+    $id('gq').innerHTML=genQ(qs);
+    $id('ghint').textContent='الأسئلة دي متولّدة من «'+f.name+'» — راجعها قبل ما تفتحها للطلبة.';
+    var p=$id('genpanel');p.hidden=false;
+    setMsg('',false);
+    p.scrollIntoView({behavior:'smooth',block:'start'});
+    $id('t').value='';
+    row.style.borderTop='1px solid rgba(217,164,91,.45)';
+    setTimeout(function(){row.style.borderTop='1px solid var(--line-2)'},1600);
+  }catch(err){
+    setMsg(err&&err.message?err.message:'حصلت مشكلة. جرّب تاني.',true);
+  }finally{
+    BUSY=false;btn.disabled=false;btn.textContent=label;
+  }
 });
 </script>
 <script>addEventListener("load",function(){var h=location.hash;if(h&&h.length>1){document.querySelectorAll(".langsw a").forEach(function(a){a.setAttribute("href",a.getAttribute("href").split("#")[0]+h)})}})</script>
