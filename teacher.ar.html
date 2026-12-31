@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/ds3-ar.css?v=4">
+<style>.sim-note{font-size:14px!important;opacity:1!important;color:#D8CBB4!important;line-height:1.8}.smp-tag{font-size:12px!important;opacity:1!important}</style>
 <link rel="icon" href="assets/icons/favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/p-16.png?v=4">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/p-32.png?v=4">
@@ -61,8 +62,8 @@
         <div class="panel">
           <h3>اعمل امتحان</h3>
           <p class="smp-note" style="margin:-6px 0 14px">ارفع مادتك أو اختار الوحدة، والامتحان بيتولّد منها وبينزل في قايمة امتحاناتك جاهز يتفتح للطلبة.</p>
-          <form class="form-grid" id="exform">
-            <div class="field full"><label for="t">اسم الامتحان</label><input id="t" placeholder="امتحان على الدرس الأول" required></div>
+          <form class="form-grid" id="exform" novalidate>
+            <div class="field full"><label for="t">اسم الامتحان</label><input id="t" placeholder="اكتب اسم الامتحان، مثال: امتحان الدرس الأول" required><span class="fld-err" id="terr" hidden style="color:#E08A6B;font-size:13px;margin-top:6px;display:block">اكتب اسم الامتحان الأول</span></div>
             <div class="field"><label for="g">الصف</label><select id="g"><option>أولى ثانوي</option><option>تانية ثانوي</option><option>تالتة ثانوي</option></select></div>
             <div class="field"><label for="u">الوحدة</label><select id="u"><option>حضارة مصر القديمة</option><option>حضارة بلاد العراق القديم</option><option>حضارة اليونان والرومان</option></select></div>
             <div class="field"><label for="n">عدد الأسئلة</label><select id="n"><option>٥</option><option>١٠</option><option>١٥</option><option>٢٠</option></select></div>
@@ -313,10 +314,12 @@ function genQ(list){
 $id('exform').addEventListener('submit',function(e){
   e.preventDefault();
   var t=$id('t').value.trim(), g=$id('g').value, u=$id('u').value, n=$id('n').value, m=$id('m').value;
+  if(!t){$id('terr').hidden=false;$id('t').focus();return}
+  $id('terr').hidden=true;
   var f=$id('file').files&&$id('file').files[0];
   var src=f?('من ملف: '+f.name):('من وحدة: '+u);
   var row=document.createElement('a');row.className='erow';row.href='exam.ar.html';
-  row.innerHTML='<b></b><span>'+n+' أسئلة · '+m+'</span>';
+  row.innerHTML='<b></b><span>'+n+' أسئلة · '+m+' · بيفتح على نموذج الدرس الأول</span>';
   row.querySelector('b').textContent=t;
   var list=$id('exlist');
   list.insertBefore(row,list.firstChild);
@@ -324,7 +327,7 @@ $id('exform').addEventListener('submit',function(e){
   if(att)att.insertBefore(attBlock(t,src+' · '+n+' أسئلة · '+m),att.firstChild);
   var qs=BANK[u]||[];
   $id('gtitle').textContent=t;
-  $id('gmeta').textContent=g+' · '+u+' · '+arNum(qs.length)+' أسئلة · '+m;
+  $id('gmeta').textContent=g+' · '+u+' · '+arNum(qs.length)+' أسئلة معروضة · '+m;
   $id('gsrc').textContent=src;
   $id('gq').innerHTML=genQ(qs);
   $id('ghint').textContent=(toNum(n)!==qs.length)?('الديمو فيه '+arNum(qs.length)+' أسئلة مكتوبة لكل وحدة، فالعرض بيطلع '+arNum(qs.length)+' سؤال. العدد اللي اخترته بيتطبّق لما الأسئلة تتولّد من الملف فعلاً.'):'';
