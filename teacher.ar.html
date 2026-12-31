@@ -352,6 +352,7 @@ $id('exform').addEventListener('submit',async function(e){
     var res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       fileName:payload.fileName,mime:payload.mime,data:payload.data,count:toNum(n),lang:'ar',grade:g,unit:u,title:t,job:job
     })});
+    if(res.status===404||res.status===405)throw new Error('التوليد مش متاح على اللينك ده. افتح لينك المنصة اللي عليه السيرفر وجرّب من هناك.');
     var data=await res.json().catch(function(){return {}});
     if(!res.ok)throw new Error(data.error||'التوليد ماحصلش. جرّب تاني.');
     if(!data.questions||!data.questions.length)data=await waitForExam(job);

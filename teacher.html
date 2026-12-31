@@ -349,6 +349,7 @@ $id('exform').addEventListener('submit',async function(e){
     var res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       fileName:payload.fileName,mime:payload.mime,data:payload.data,count:parseInt(n,10),lang:'en',grade:g,unit:u,title:t,job:job
     })});
+    if(res.status===404||res.status===405)throw new Error('Generation is not available on this link. Open the platform link that has the server and try there.');
     var data=await res.json().catch(function(){return {}});
     if(!res.ok)throw new Error(data.error||'Generation did not go through. Try again.');
     if(!data.questions||!data.questions.length)data=await waitForExam(job);
