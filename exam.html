@@ -107,54 +107,8 @@
     </div>
   </div>
 </footer>
-<script>
-const Q=[
- {t:'What best explains the rise of the central state in ancient Egypt?',o:['Frequent wars with neighbouring peoples','Organised farming that depended on the Nile flood','Egypt\'s distance from the trade routes','The small population of the valley'],a:1,e:'The flood is what made farming organised, and organised farming is what needed a state to run the water, the land and the labour.'},
- {t:'Which kingdom does the age of the pyramids belong to?',o:['The Old Kingdom','The Middle Kingdom','The New Kingdom','The early dynastic period'],a:0,e:'The pyramids belong to the Old Kingdom, when the central state was strong and ruled from Memphis.'},
- {t:'What was the ancient Egyptian script the state used to record its administration and history?',o:['Cuneiform','Hieroglyphs','Demotic','Phoenician'],a:1,e:'Hieroglyphs are what the ancient Egyptians wrote. Cuneiform belonged to Mesopotamia, and Phoenician was a trading alphabet.'},
- {t:'What set the New Kingdom apart?',o:['Egypt closing itself off inside the valley','Egyptian power reaching far beyond the valley, and the age of the great temples','Moving the capital outside Egypt','Abolishing the army'],a:1,e:'The New Kingdom is the imperial age: power extended a long way out, and great temples such as Karnak and Abydos.'},
- {t:'What did mummification show about the ancient Egyptians?',o:['Knowledge of the body and how to preserve it','That they only cared about trade','That they rejected the idea of an afterlife','That materials were scarce'],a:0,e:'Mummification was not only a ritual. It was anatomical and practical knowledge of how to preserve a body, tied to the belief in the afterlife.'}
-];
-let i=0,left=600,tick=null,ans=new Array(Q.length).fill(-1);
-const ar=n=>String(n).replace(/[0-9]/g,d=>'0123456789'[d]);
-const $=s=>document.querySelector(s);
-function mmss(s){return ar(String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'))}
-function paint(){
-  const w=$('#qwrap');w.innerHTML='';
-  Q.forEach((q,qi)=>{
-    const d=document.createElement('div');d.className='qcard'+(ans[qi]>-1?' done':'');
-    d.innerHTML='<div class="qh"><span class="qn">question '+ar(qi+1)+'</span><span class="qstate'+(ans[qi]>-1?' done':'')+'">'+(ans[qi]>-1?'Done':'Not answered')+'</span></div><div class="qt">'+q.t+'</div><div class="opts">'+q.o.map((o,oi)=>'<div class="opt'+(ans[qi]===oi?' sel':'')+'" data-q="'+qi+'" data-o="'+oi+'"><span class="k">'+'ABCD'[oi]+'</span><span>'+o+'</span></div>').join('')+'</div>';
-    w.appendChild(d);
-  });
-  w.querySelectorAll('.opt').forEach(el=>el.addEventListener('click',()=>{
-    ans[+el.dataset.q]=+el.dataset.o;paint();
-  }));
-  const n=ans.filter(x=>x>-1).length;
-  $('#prog').style.width=(n/Q.length*100)+'%';
-  $('#cnt').textContent=ar(n)+' of '+ar(Q.length);
-  $('#submit').disabled=n<Q.length;
-  $('#hint').textContent=n<Q.length?'Left '+ar(Q.length-n)+' questions.':'All questions answered. Hand in when you are ready.';
-}
-$('#start').addEventListener('click',()=>{
-  $('#intro').style.display='none';$('#bar').style.display='flex';$('#qwrap').style.display='block';$('#foot').style.display='flex';
-  paint();
-  tick=setInterval(()=>{left--;$('#tval').textContent=mmss(left);if(left<=60)$('#timer').classList.add('warn');if(left<=0)finish();},1000);
-});
-$('#submit').addEventListener('click',finish);
-function finish(){
-  if($('#res').dataset.done==='1')return;
-  clearInterval(tick);$('#res').dataset.done='1';
-  $('#bar').style.display='none';$('#qwrap').style.display='none';$('#foot').style.display='none';
-  const score=ans.reduce((s,a,qi)=>s+(a===Q[qi].a?1:0),0);
-  const pct=Math.round(score/Q.length*100), C=2*Math.PI*56;
-  const r=$('#res');
-  r.innerHTML='<div class="scorecard"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" stroke="rgba(243,239,231,.12)" stroke-width="4" fill="none"/><circle cx="66" cy="66" r="56" stroke="#D9A45B" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C-C*pct/100)+'"/></svg><div><b>'+ar(score)+'/'+ar(Q.length)+'</b><span>'+ar(pct)+'%</span></div></div><div class="score-txt"><span class="eyebrow">Result</span><h2>'+(pct>=80?'Good, the lesson has stuck':pct>=50?'Not bad, but it needs a review':'Go over the lesson again')+'</h2><p>You answered '+ar(score)+' of '+ar(Q.length)+' right in '+mmss(600-left)+'. Under each question: the right answer and why.</p></div></div>'
-   +Q.map((q,qi)=>{const ok=ans[qi]===q.a;return '<div class="rev '+(ok?'':'bad')+'"><div class="rt">'+ar(qi+1)+'. '+q.t+'</div><div class="ra">'+(ok?'Your answer was right: ':'The right answer: ')+q.o[q.a]+'</div><div style="color:var(--ink-3);font-size:13.5px;margin-top:6px">'+q.e+'</div></div>'}).join('')
-   +'<div class="exam-foot"><a class="btn btn-line" href="lesson.html">Back to the lesson</a><a class="btn btn-solid" href="exam.html">Another exam</a></div>';
-  r.classList.add('on');r.scrollIntoView({behavior:'smooth',block:'start'});
-}
-</script>
 <script>addEventListener("load",function(){var h=location.hash;if(h&&h.length>1){document.querySelectorAll(".langsw a").forEach(function(a){a.setAttribute("href",a.getAttribute("href").split("#")[0]+h)})}})</script>
-<script src="assets/live-exam.js?v=1" defer></script>
+<script src="assets/api-base.js"></script>
+<script src="assets/live-exam.js?v=2" defer></script>
 </body>
 </html>

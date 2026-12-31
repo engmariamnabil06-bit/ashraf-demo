@@ -12,6 +12,18 @@
   var STORE = "ashraf.exams.v1";
   var EXAM_PAGE = AR ? "exam.ar.html" : "exam.html";
 
+  // The teacher's page is served from two addresses: this deployment, and the GitHub Pages
+  // copy the teacher already has open. On Pages the API is this deployment, on another origin.
+  var API =
+    window.ASHRAF_API_BASE != null
+      ? window.ASHRAF_API_BASE
+      : /\.github\.io$/i.test(location.hostname)
+      ? "https://ashraf-demo-six.vercel.app"
+      : "";
+  function api(path) {
+    return API + path;
+  }
+
   var T = AR
     ? {
         linkTitle: "لينك الامتحان للطلبة — ابعتهم يفتحوه ويكتبوا اسمهم",
@@ -33,6 +45,7 @@
         best: "أعلى",
         worst: "أقل",
         loading: "بنقرا النتايج…",
+        noExams: "لسه مفيش امتحانات. ولّد امتحان من مادتك، وابعت اللينك للطلبة، ونتايجهم هتظهر هنا.",
         demoRows: "امتحان الدرس الأول — حضارة مصر القديمة",
         questions: "أسئلة",
         minutes: "دقايق",
@@ -59,6 +72,7 @@
         best: "Best",
         worst: "Lowest",
         loading: "Reading the results…",
+        noExams: "No exams yet. Generate one from your material, send the class its link, and their results appear here.",
         demoRows: "Lesson one exam: ancient Egyptian civilisation",
         questions: "questions",
         minutes: "minutes",
@@ -119,8 +133,11 @@
     if (!foot) return;
     var old = document.getElementById("lv-link");
     if (old) old.remove();
-    var studentUrl = location.origin + "/" + EXAM_PAGE + "?e=" + saved.id;
-    var resultsUrl = location.origin + "/" + location.pathname.split("/").pop() + "?e=" + saved.id + "&t=" + saved.token;
+    // Built from the folder this page is in, so the same link works on Pages (/ashraf-demo/)
+    // and on this deployment (/).
+    var dir = location.href.split("#")[0].split("?")[0].replace(/[^\/]*$/, "");
+    var studentUrl = dir + EXAM_PAGE + "?e=" + saved.id;
+    var resultsUrl = dir + location.pathname.split("/").pop() + "?e=" + saved.id + "&t=" + saved.token;
     var box = document.createElement("div");
     box.id = "lv-link";
     box.style.cssText = "flex:1 1 100%;border:1px solid rgba(217,164,91,.35);background:rgba(217,164,91,.06);padding:12px 14px;margin-top:4px";
@@ -171,17 +188,19 @@
     });
   }
 
-  function attHeader(realCount) {
-    var tag = document.getElementById("att-tag");
-    var note = document.getElementById("att-note");
-    if (tag && realCount) tag.textContent = T.realTag;
-    if (note && realCount) note.textContent = T.realNote;
-  }
-
   function renderAttendance() {
     var list = load();
     var holder = document.getElementById("att");
-    if (!holder || !list.length) return;
+    if (!holder) return;
+    var note = document.getElementById("att-note");
+    if (note) note.textContent = T.realNote;
+    if (!list.length) {
+      holder.innerHTML =
+        '<article class="att-ex"><div class="att-cols"><div class="att-col"><div class="att-empty">' +
+        esc(T.noExams) +
+        "</div></div></div></article>";
+      return;
+    }
     holder.innerHTML = list
       .map(function (entry) {
         return (
@@ -195,7 +214,7 @@
       .join("");
 
     list.forEach(function (entry) {
-      fetch("/api/exam?id=" + encodeURIComponent(entry.id) + "&t=" + encodeURIComponent(entry.token), { cache: "no-store" })
+      fetch(api("/api/exam?id=" + encodeURIComponent(entry.id) + "&t=" + encodeURIComponent(entry.token)), { cache: "no-store" })
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (data) {
           var cols = document.getElementById("lv-cols-" + entry.id);
@@ -236,7 +255,6 @@
           if (cols) cols.innerHTML = '<div class="att-col"><div class="att-empty">' + esc(T.failed) + "</div></div>";
         });
     });
-    attHeader(list.length);
   }
 
   function addRefreshButton() {
@@ -256,7 +274,7 @@
 
   /** Saves a generated exam and puts its student link in front of the teacher. */
   function publish(payload) {
-    return fetch("/api/exams", {
+    return fetch(api("/api/exams"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -302,7 +320,7 @@
     var token = params.get("t");
     if (id && token) {
       remember({ id: id, token: token, title: id, meta: "", count: 0, createdAt: new Date().toISOString() });
-      fetch("/api/exam?id=" + encodeURIComponent(id) + "&t=" + encodeURIComponent(token), { cache: "no-store" })
+      fetch(api("/api/exam?id=" + encodeURIComponent(id) + "&t=" + encodeURIComponent(token)), { cache: "no-store" })
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (data) {
           if (!data || !data.exam) return;

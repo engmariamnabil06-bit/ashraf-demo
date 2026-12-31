@@ -107,54 +107,8 @@
     </div>
   </div>
 </footer>
-<script>
-const Q=[
- {t:'إيه اللي بيفسّر قيام الدولة المركزية في مصر القديمة؟',o:['كثرة الحروب مع الجيران','الاعتماد على فيضان النيل في زراعة منظمة','بُعد مصر عن طرق التجارة','قلة عدد السكان في الوادي'],a:1,e:'الفيضان هو اللي خلّى الزراعة منظمة، والزراعة المنظمة هي اللي احتاجت دولة تدير المية والأرض والعمل.'},
- {t:'عصر بناء الأهرامات بيرتبط بأنهي دولة؟',o:['الدولة القديمة','الدولة الوسطى','الدولة الحديثة','عصر الأسرات المبكر'],a:0,e:'الأهرامات من علامات الدولة القديمة، لما كانت الدولة المركزية قوية وعاصمتها منف.'},
- {t:'الكتابة المصرية القديمة اللي سجّلت بيها الدولة إدارتها وتاريخها اسمها إيه؟',o:['المسمارية','الهيروغليفية','الديموطيقية','الفينيقية'],a:1,e:'الهيروغليفية هي كتابة المصري القديم. المسمارية كانت في بلاد الرافدين، والفينيقية أبجدية تجارية.'},
- {t:'الدولة الحديثة امتازت بإيه؟',o:['انغلاق مصر على الوادي','امتداد النفوذ المصري وعصر المعابد الكبيرة','نقل العاصمة خارج مصر','إلغاء الجيش'],a:1,e:'الدولة الحديثة هي عصر الإمبراطورية: نفوذ ممتد لحد ما، ومعابد كبيرة زي الكرنك وأبدوس.'},
- {t:'التحنيط بيدل على إيه عند المصري القديم؟',o:['معرفة بالجسم وطرق حفظه','اهتمامه بالتجارة بس','رفض فكرة البعث','قلة المواد المتاحة'],a:0,e:'التحنيط مش طقس وبس، هو معرفة تشريحية وعملية بحفظ الجسم، ومرتبط بعقيدته في البعث.'}
-];
-let i=0,left=600,tick=null,ans=new Array(Q.length).fill(-1);
-const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const $=s=>document.querySelector(s);
-function mmss(s){return ar(String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'))}
-function paint(){
-  const w=$('#qwrap');w.innerHTML='';
-  Q.forEach((q,qi)=>{
-    const d=document.createElement('div');d.className='qcard'+(ans[qi]>-1?' done':'');
-    d.innerHTML='<div class="qh"><span class="qn">سؤال '+ar(qi+1)+'</span><span class="qstate'+(ans[qi]>-1?' done':'')+'">'+(ans[qi]>-1?'تم':'مش مجاوب')+'</span></div><div class="qt">'+q.t+'</div><div class="opts">'+q.o.map((o,oi)=>'<div class="opt'+(ans[qi]===oi?' sel':'')+'" data-q="'+qi+'" data-o="'+oi+'"><span class="k">'+'ABCD'[oi]+'</span><span>'+o+'</span></div>').join('')+'</div>';
-    w.appendChild(d);
-  });
-  w.querySelectorAll('.opt').forEach(el=>el.addEventListener('click',()=>{
-    ans[+el.dataset.q]=+el.dataset.o;paint();
-  }));
-  const n=ans.filter(x=>x>-1).length;
-  $('#prog').style.width=(n/Q.length*100)+'%';
-  $('#cnt').textContent=ar(n)+' من '+ar(Q.length);
-  $('#submit').disabled=n<Q.length;
-  $('#hint').textContent=n<Q.length?'لسه فاضل '+ar(Q.length-n)+' سؤال.':'كل الأسئلة اتجاوبت — سلّم لما تكون جاهز.';
-}
-$('#start').addEventListener('click',()=>{
-  $('#intro').style.display='none';$('#bar').style.display='flex';$('#qwrap').style.display='block';$('#foot').style.display='flex';
-  paint();
-  tick=setInterval(()=>{left--;$('#tval').textContent=mmss(left);if(left<=60)$('#timer').classList.add('warn');if(left<=0)finish();},1000);
-});
-$('#submit').addEventListener('click',finish);
-function finish(){
-  if($('#res').dataset.done==='1')return;
-  clearInterval(tick);$('#res').dataset.done='1';
-  $('#bar').style.display='none';$('#qwrap').style.display='none';$('#foot').style.display='none';
-  const score=ans.reduce((s,a,qi)=>s+(a===Q[qi].a?1:0),0);
-  const pct=Math.round(score/Q.length*100), C=2*Math.PI*56;
-  const r=$('#res');
-  r.innerHTML='<div class="scorecard"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" stroke="rgba(243,239,231,.12)" stroke-width="4" fill="none"/><circle cx="66" cy="66" r="56" stroke="#D9A45B" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C-C*pct/100)+'"/></svg><div><b>'+ar(score)+'/'+ar(Q.length)+'</b><span>'+ar(pct)+'٪</span></div></div><div class="score-txt"><span class="eyebrow">النتيجة</span><h2>'+(pct>=80?'تمام، الدرس ثابت':pct>=50?'كويس، محتاج مراجعة':'راجع الدرس تاني')+'</h2><p>جاوبت '+ar(score)+' من '+ar(Q.length)+' صح في '+mmss(600-left)+'. تحت كل سؤال الإجابة الصح وليه.</p></div></div>'
-   +Q.map((q,qi)=>{const ok=ans[qi]===q.a;return '<div class="rev '+(ok?'':'bad')+'"><div class="rt">'+ar(qi+1)+'. '+q.t+'</div><div class="ra">'+(ok?'إجابتك صح: ':'الإجابة الصح: ')+q.o[q.a]+'</div><div style="color:var(--ink-3);font-size:13.5px;margin-top:6px">'+q.e+'</div></div>'}).join('')
-   +'<div class="exam-foot"><a class="btn btn-line" href="lesson.ar.html">رجوع للدرس</a><a class="btn btn-solid" href="exam.ar.html">امتحان تاني</a></div>';
-  r.classList.add('on');r.scrollIntoView({behavior:'smooth',block:'start'});
-}
-</script>
 <script>addEventListener("load",function(){var h=location.hash;if(h&&h.length>1){document.querySelectorAll(".langsw a").forEach(function(a){a.setAttribute("href",a.getAttribute("href").split("#")[0]+h)})}})</script>
-<script src="assets/live-exam.js?v=1" defer></script>
+<script src="assets/api-base.js"></script>
+<script src="assets/live-exam.js?v=2" defer></script>
 </body>
 </html>

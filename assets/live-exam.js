@@ -1,8 +1,9 @@
 /**
  * The live exam a teacher's link opens: /exam.html?e=<id> and /exam.ar.html?e=<id>.
  *
- * Without ?e= the page keeps its static lesson-one sample, so the demo still works on the
- * plain GitHub Pages copy. With ?e= the questions come from the exam the teacher generated:
+ * Without ?e= there is no exam to open: the page says so instead of showing a sample, because
+ * every paper has to be one the teacher generated and can see the results of. With ?e= the
+ * questions come from that exam:
  * they carry no answers, the mark is worked out on the server when the student hands in,
  * and the paper is kept in localStorage so a reload (or a phone locking itself) does not
  * lose what the student has already answered.
@@ -10,12 +11,22 @@
 (function () {
   var params = new URLSearchParams(location.search);
   var examId = params.get("e");
-  if (!examId) return;
 
   var LANG = (document.documentElement.lang || "").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
   var STORE = "ashraf.exam." + examId;
   var shell = document.querySelector(".exam-shell");
   if (!shell) return;
+
+  // Same switch as the teacher's page: on the GitHub Pages copy the API is the deployment.
+  var API =
+    window.ASHRAF_API_BASE != null
+      ? window.ASHRAF_API_BASE
+      : /\.github\.io$/i.test(location.hostname)
+      ? "https://ashraf-demo-six.vercel.app"
+      : "";
+  function api(path) {
+    return API + path;
+  }
 
   var T = {
     ar: {
@@ -52,6 +63,8 @@
       alreadySent: "انت سلّمت الامتحان ده قبل كده، ودي نتيجتك.",
       resume: "بنكمل الامتحان من اللي وقفت عنده.",
       nameNeeded: "اكتب اسمك الأول.",
+      linkNeeded: "الامتحان بيتفتح من اللينك",
+      linkNeededNote: "الامتحان بيوصلك من الأستاذ على لينك خاص بيه. لو مش معاك اللينك، اطلبه منه، وهيفتحلك هنا وتسليمك يوصل له.",
     },
     en: {
       loading: "Opening the exam…",
@@ -87,8 +100,17 @@
       alreadySent: "You have already handed this exam in. This is your result.",
       resume: "Picking up where you stopped.",
       nameNeeded: "Write your name first.",
+      linkNeeded: "The exam opens from its link",
+      linkNeededNote: "Your teacher sends each exam as its own link. If you do not have it, ask for it, and the paper will open here and your hand-in reach your teacher.",
     },
   }[LANG];
+
+  if (!examId) {
+    shell.innerHTML =
+      '<div class="exam-intro"><span class="eyebrow">' + esc(T.exam) + "</span><h2>" + esc(T.linkNeeded) + "</h2>" +
+      "<p>" + esc(T.linkNeededNote) + "</p></div>";
+    return;
+  }
 
   var ARD = "٠١٢٣٤٥٦٧٨٩";
   function num(value) {
@@ -143,7 +165,7 @@
 
   function open() {
     shell.innerHTML = '<div class="exam-intro"><span class="eyebrow">' + esc(T.exam) + "</span><h2>" + esc(T.loading) + "</h2></div>";
-    fetch("/api/exam?id=" + encodeURIComponent(examId), { cache: "no-store" })
+    fetch(api("/api/exam?id=" + encodeURIComponent(examId)), { cache: "no-store" })
       .then(function (res) {
         if (res.status === 404) throw new Error("not_found");
         if (!res.ok) throw new Error("failed");
@@ -296,7 +318,7 @@
     if (timer) { clearInterval(timer); timer = null; }
     if (submit) { submit.disabled = true; submit.textContent = T.submitting; }
     var elapsed = Math.max(0, exam.durationSeconds - remaining());
-    fetch("/api/exam?id=" + encodeURIComponent(examId), {
+    fetch(api("/api/exam?id=" + encodeURIComponent(examId)), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

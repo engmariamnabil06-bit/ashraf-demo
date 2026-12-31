@@ -7,6 +7,7 @@
  */
 
 import { createExam, StoreError } from "../lib/exams.js";
+import { applyCors } from "../lib/cors.js";
 
 export const config = { maxDuration: 20 };
 
@@ -38,6 +39,12 @@ function body(req) {
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
+
+  // The GitHub Pages copy of these pages calls this deployment from another origin.
+  if (applyCors(req, res)) {
+    res.status(204).end();
+    return;
+  }
   if (req.method !== "POST") {
     res.status(405).json({ error: "method_not_allowed" });
     return;

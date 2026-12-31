@@ -10,10 +10,17 @@
 
 import { generateExam } from "../lib/generate.js";
 import { readRequest } from "../lib/request.js";
+import { applyCors } from "../lib/cors.js";
 
 export const config = { maxDuration: 60 };
 
 export default async function handler(req, res) {
+
+  // The GitHub Pages copy of these pages calls this deployment from another origin.
+  if (applyCors(req, res)) {
+    res.status(204).end();
+    return;
+  }
   if (req.method !== "POST") {
     res.status(405).json({ error: "method_not_allowed" });
     return;
