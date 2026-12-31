@@ -590,3 +590,41 @@ a.erow:hover b{color:var(--gold-2)}
 .att-tag{display:inline-block;font-size:10.5px;letter-spacing:.03em;color:rgba(243,239,231,.52);border:1px dashed rgba(243,239,231,.22);padding:2px 7px;white-space:nowrap}
 .att-empty{font-size:12.5px;color:var(--ink-3);padding:11px 8px;border:1px dashed rgba(243,239,231,.12);text-align:center;margin-top:6px}
 @media (max-width:700px){.att-cols{grid-template-columns:1fr}.att-col-miss{border-inline-start:0;padding-inline-start:0;border-top:1px dashed rgba(243,239,231,.16);padding-top:12px;margin-top:6px}}
+
+/* ---- upload your material and generate the exam from it ---- */
+.up{position:relative;border:1px dashed rgba(243,239,231,.22);background:rgba(5,8,9,.6);padding:14px 16px;transition:border-color 180ms var(--ease),background 180ms var(--ease)}
+.up:hover,.up:focus-within{border-color:rgba(217,164,91,.55);background:rgba(217,164,91,.05)}
+.up.has{border-style:solid;border-color:rgba(217,164,91,.42)}
+.up input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0;border:0;padding:0}
+.up-in{display:flex;align-items:center;gap:12px;pointer-events:none}
+.up-ico{flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(217,164,91,.4);color:var(--gold)}
+.up-ico svg{width:18px;height:18px}
+.up-txt b{display:block;font-size:13.5px;color:#fff;font-weight:600}
+.up-txt small{display:block;font-size:11.5px;color:var(--ink-3);margin-top:3px;line-height:1.7}
+.up-file{display:flex;align-items:center;gap:10px;margin-top:10px;border:1px solid rgba(217,164,91,.32);background:rgba(217,164,91,.06);padding:9px 12px}
+.up-file b{font-size:13px;color:#fff;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.up-doc{font-size:10px;letter-spacing:.06em;color:var(--gold);border:1px solid rgba(217,164,91,.45);padding:2px 6px;flex:0 0 auto}
+.up-size{font-size:11px;color:var(--ink-3);white-space:nowrap;flex:0 0 auto}
+.up-x{margin-inline-start:auto;background:none;border:0;color:var(--ink-3);font-size:18px;line-height:1;cursor:pointer;padding:0 2px}
+.up-x:hover{color:var(--gold)}
+.sim-note{font-size:12px;line-height:1.85;color:rgba(243,239,231,.62);border-inline-start:2px solid rgba(217,164,91,.5);background:rgba(217,164,91,.05);padding:9px 12px;margin:0 0 14px}
+.sim-note b{color:var(--gold)}
+.gen-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line-2)}
+.gen-head b{display:block;font-size:15px;color:#fff;font-weight:600}
+.gen-meta{display:block;font-size:11.5px;color:rgba(243,239,231,.45);margin-top:5px}
+.gen-src{font-size:11px;color:var(--gold);border:1px solid rgba(217,164,91,.4);padding:4px 9px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.gen-q{border-top:1px solid var(--line-2);padding:13px 0}
+.gen-q:first-child{border-top:0}
+.gq-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.gq-n{font-size:10.5px;color:var(--gold);border:1px solid rgba(217,164,91,.35);padding:1px 6px;flex:0 0 auto}
+.gq-t{font-size:13.5px;color:#fff;line-height:1.8}
+.gen-opts{display:grid;gap:6px}
+.gen-opt{font-size:12.5px;color:var(--ink-2);border:1px solid var(--line-2);padding:6px 10px;display:flex;gap:8px;align-items:center}
+.gen-opt i{font-style:normal;color:var(--ink-3);flex:0 0 auto}
+.gen-opt.ok{border-color:rgba(217,164,91,.5);background:rgba(217,164,91,.07);color:#fff}
+.gen-opt.ok i{color:var(--gold)}
+.gen-ok{margin-inline-start:auto;font-style:normal;font-size:10.5px;color:var(--gold);border:1px solid rgba(217,164,91,.4);padding:1px 6px;white-space:nowrap}
+.gen-exp{font-size:11.5px;color:var(--ink-3);line-height:1.85;margin-top:8px}
+.gen-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line-2);padding-top:14px;margin-top:6px}
+.gen-hint{font-size:11.5px;color:var(--ink-3);line-height:1.8;max-width:52ch}
+@media (max-width:700px){.gen-head{flex-direction:column}.gen-src{white-space:normal}}

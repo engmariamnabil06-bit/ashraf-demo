@@ -7,7 +7,7 @@
 <title>Teacher dashboard | Ahmed Ashraf</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/ds3.css?v=68">
+<link rel="stylesheet" href="assets/ds3.css?v=69">
 <link rel="icon" href="assets/icons/favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/p-16.png?v=4">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/p-32.png?v=4">
@@ -60,15 +60,42 @@
       <div class="dmain">
         <div class="panel">
           <h3>Set an exam</h3>
-          <p class="smp-note" style="margin:-6px 0 14px">Pick the unit and the exam is generated from it, then drops into your exam list ready to open to students.</p>
+          <p class="smp-note" style="margin:-6px 0 14px">Upload your material or pick a unit, and the exam is generated from it and drops into your exam list ready to open to students.</p>
           <form class="form-grid" id="exform">
             <div class="field full"><label for="t">Exam name</label><input id="t" placeholder="Exam on lesson one" required></div>
             <div class="field"><label for="g">Grade</label><select id="g"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></div>
             <div class="field"><label for="u">Unit</label><select id="u"><option>Ancient Egyptian civilisation</option><option>Ancient Mesopotamia</option><option>Greek and Roman civilisation</option></select></div>
             <div class="field"><label for="n">Questions</label><select id="n"><option>5</option><option>10</option><option>15</option><option>20</option></select></div>
             <div class="field"><label for="m">Time allowed</label><select id="m"><option>10 minutes</option><option>20 minutes</option><option>30 minutes</option><option>45 minutes</option></select></div>
-            <div class="full"><button class="btn btn-solid" type="submit">Create the exam</button></div>
+            <div class="field full">
+              <label for="file">Your material — PDF, Word or a photo of a page</label>
+              <div class="up" id="upbox">
+                <input type="file" id="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.heic">
+                <div class="up-in">
+                  <span class="up-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+                  <span class="up-txt"><b>Choose a file from your device</b><small>PDF · Word · page photo. The demo does not read the file, it shows the shape.</small></span>
+                </div>
+              </div>
+              <div class="up-file" id="fname" hidden>
+                <span class="up-doc" id="fext">PDF</span>
+                <b id="fn"></b>
+                <span class="up-size" id="fs"></span>
+                <button type="button" class="up-x" id="fclear" aria-label="Remove the file">×</button>
+              </div>
+            </div>
+            <div class="full"><button class="btn btn-solid" type="submit">Generate the exam</button></div>
           </form>
+        </div>
+
+        <div class="panel" id="genpanel" hidden>
+          <h3>The exam it generated <span class="smp-tag">Static demo</span></h3>
+          <p class="sim-note"><b>No file is read and no AI call is made:</b> this demo is static, and the questions below are written for the unit you picked. This is the shape the real platform produces when it reads your file and generates the questions from it.</p>
+          <div class="gen-head">
+            <div><b id="gtitle"></b><span class="gen-meta" id="gmeta"></span></div>
+            <span class="gen-src" id="gsrc"></span>
+          </div>
+          <div id="gq"></div>
+          <div class="gen-foot"><a class="btn btn-line" href="exam.html">Open the exam page</a><span class="gen-hint" id="ghint"></span></div>
         </div>
 
         <div class="panel">
@@ -223,6 +250,31 @@
 </footer>
 <script>
 var SAMPLE=['Sample student 1','Sample student 2','Sample student 3','Sample student 4','Sample student 5'];
+function $id(s){return document.getElementById(s)}
+function fmtSize(b){return b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
+var BANK={
+'Ancient Egyptian civilisation':[
+ {t:'What explains the rise of a centralised state in ancient Egypt?',o:['Frequent wars with neighbours','Dependence on the Nile flood for organised farming','Egypt lay far from the trade routes','A small population in the valley'],a:1,e:'The flood made farming organised, and organised farming needed a state to run the water, the land and the labour.'},
+ {t:'Building the pyramids belongs to which period?',o:['The Old Kingdom','The Middle Kingdom','The New Kingdom','The Early Dynastic period'],a:0,e:'The pyramids are a mark of the Old Kingdom, when the central state was strong and its capital was Memphis.'},
+ {t:'What is the name of the ancient Egyptian writing used to record the state administration and history?',o:['Cuneiform','Hieroglyphic','Demotic','Phoenician'],a:1,e:'Hieroglyphic is the writing of ancient Egypt. Cuneiform belonged to Mesopotamia, and Phoenician was a trading alphabet.'},
+ {t:'What distinguished the New Kingdom?',o:['Egypt closing itself off inside the valley','Egyptian influence expanding and the age of the great temples','Moving the capital outside Egypt','Abolishing the army'],a:1,e:'The New Kingdom was the imperial age: influence reaching far, and big temples like Karnak and Abydos.'},
+ {t:'What does mummification show about the ancient Egyptian?',o:['Knowledge of the body and how to preserve it','Interest in trade only','A rejection of the idea of resurrection','A shortage of materials'],a:0,e:'Mummification was not only ritual: it is anatomical and practical knowledge of preserving the body, tied to belief in the afterlife.'}
+],
+'Ancient Mesopotamia':[
+ {t:'Who wrote in cuneiform first?',o:['The Romans','The Sumerians','The Phoenicians','The Greeks'],a:1,e:'Cuneiform began with the Sumerians in southern Mesopotamia, pressing a reed into clay.'},
+ {t:'The law code of Hammurabi belongs to which state?',o:['Sumer','Akkad','Babylon','Assyria'],a:2,e:'Hammurabi was king of Babylon in the 18th century BC, and his code is the best known of the Mesopotamian law codes.'},
+ {t:'What were the Phoenicians known for?',o:['Building the pyramids','Founding the Roman republic','Cuneiform writing','Sea trade and spreading the alphabet'],a:3,e:'Phoenician cities such as Tyre and Sidon lived on trade, and their alphabet is the ancestor of later alphabets.'},
+ {t:'What was a ziggurat in Mesopotamia?',o:['A royal tomb','A stepped temple','A market square','A city wall'],a:1,e:'The ziggurat was a stepped temple platform and the religious centre of the Sumerian city.'},
+ {t:'Mesopotamian civilisation grew between which two rivers?',o:['The Nile and the Jordan','The Indus and the Ganges','The Tigris and the Euphrates','The Danube and the Rhine'],a:2,e:'Mesopotamia means the land between the rivers: the Tigris and the Euphrates.'}
+],
+'Greek and Roman civilisation':[
+ {t:'What did polis mean in Greece?',o:['The temple','The army','The city-state','The council of elders'],a:2,e:'The polis was the city-state, the political unit Greece was built on.'},
+ {t:'Who founded Alexandria?',o:['Julius Caesar','Alexander the Great','Hammurabi','Pericles'],a:1,e:'Alexander founded the city in 331 BC, and it became the capital of Egypt under the Ptolemies.'},
+ {t:'Where did the Ptolemies come from?',o:['Rome','Persia','Phoenicia','Macedonia and Greece'],a:3,e:'The Ptolemies were a Macedonian-Greek dynasty that ruled Egypt after Alexander.'},
+ {t:'Which of these is a feature of Roman architecture?',o:['Arches and domes','Ziggurats','Obelisks only','Timber houses'],a:0,e:'Arches, vaults and domes carried Roman building, and concrete let them span wide spaces.'},
+ {t:'Egypt became a Roman province after which battle?',o:['Marathon','Gaugamela','Zama','Actium (31 BC)'],a:3,e:'After Actium in 31 BC and the deaths of Antony and Cleopatra, Egypt became a Roman province in 30 BC.'}
+]
+};
 function attBlock(name,meta){
   var el=document.createElement('article');el.className='att-ex';
   el.innerHTML='<div class="att-head"><div class="att-ht"><b></b><span></span></div><span class="att-count"><b>0</b> of <b>5</b> submitted</span></div>'
@@ -234,18 +286,48 @@ function attBlock(name,meta){
   el.querySelector('.att-ht span').textContent=meta;
   return el;
 }
-document.getElementById('exform').addEventListener('submit',function(e){
+function genQ(list){
+  var L=['A','B','C','D'];
+  return list.map(function(q,qi){
+    return '<div class="gen-q"><div class="gq-h"><span class="gq-n">Question '+(qi+1)+'</span><span class="gq-t">'+q.t+'</span></div><div class="gen-opts">'
+     +q.o.map(function(o,oi){var ok=oi===q.a;return '<div class="gen-opt'+(ok?' ok':'')+'"><i>'+L[oi]+'</i><span>'+o+'</span>'+(ok?'<em class="gen-ok">Correct answer</em>':'')+'</div>'}).join('')
+     +'</div><div class="gen-exp">'+q.e+'</div></div>';
+  }).join('');
+}
+(function(){
+  var inp=$id('file'),box=$id('upbox'),row=$id('fname');
+  inp.addEventListener('change',function(){
+    var f=inp.files&&inp.files[0];
+    if(!f){row.hidden=true;box.classList.remove('has');return}
+    var ext=(f.name.split('.').pop()||'').toUpperCase();
+    $id('fext').textContent=/^(PNG|JPG|JPEG|WEBP|HEIC)$/.test(ext)?'IMG':(ext.slice(0,4)||'FILE');
+    $id('fn').textContent=f.name;
+    $id('fs').textContent=fmtSize(f.size);
+    row.hidden=false;box.classList.add('has');
+  });
+  $id('fclear').addEventListener('click',function(){inp.value='';row.hidden=true;box.classList.remove('has')});
+})();
+$id('exform').addEventListener('submit',function(e){
   e.preventDefault();
-  var t=document.getElementById('t').value.trim();
-  var n=document.getElementById('n').value, m=document.getElementById('m').value, u=document.getElementById('u').value;
+  var t=$id('t').value.trim(), g=$id('g').value, u=$id('u').value, n=$id('n').value, m=$id('m').value;
+  var f=$id('file').files&&$id('file').files[0];
+  var src=f?('From file: '+f.name):('From unit: '+u);
   var row=document.createElement('a');row.className='erow';row.href='exam.html';
-  row.innerHTML='<b></b><span>'+n+' Questions · '+m+'</span>';
+  row.innerHTML='<b></b><span>'+n+' questions · '+m+'</span>';
   row.querySelector('b').textContent=t;
-  var list=document.getElementById('exlist');
+  var list=$id('exlist');
   list.insertBefore(row,list.firstChild);
-  var att=document.getElementById('att');
-  if(att)att.insertBefore(attBlock(t,u+' · '+n+' questions · '+m),att.firstChild);
-  document.getElementById('t').value='';
+  var att=$id('att');
+  if(att)att.insertBefore(attBlock(t,src+' · '+n+' questions · '+m),att.firstChild);
+  var qs=BANK[u]||[];
+  $id('gtitle').textContent=t;
+  $id('gmeta').textContent=g+' · '+u+' · '+qs.length+' questions · '+m;
+  $id('gsrc').textContent=src;
+  $id('gq').innerHTML=genQ(qs);
+  $id('ghint').textContent=(parseInt(n,10)!==qs.length)?('This demo has '+qs.length+' written questions per unit, so it shows '+qs.length+'. The count you picked applies when the questions are really generated from the file.'):'';
+  var p=$id('genpanel');p.hidden=false;
+  p.scrollIntoView({behavior:'smooth',block:'start'});
+  $id('t').value='';
   row.style.borderTop='1px solid rgba(217,164,91,.45)';
   setTimeout(function(){row.style.borderTop='1px solid var(--line-2)'},1600);
 });
