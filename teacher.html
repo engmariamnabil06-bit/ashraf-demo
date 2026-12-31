@@ -408,7 +408,7 @@ $id('exform').addEventListener('submit',async function(e){
     if(!data.questions||!data.questions.length)data=await waitForExam(job);
     var qs=data.questions;
     if(!qs||!qs.length)throw new Error('Generation did not go through. Try again.');
-    var row=document.createElement('a');row.className='erow';row.href='exam.html';
+    var row=document.createElement('div');row.className='erow';
     row.innerHTML='<b></b><span>'+qs.length+' questions · '+m+'</span>';
     row.querySelector('b').textContent=t;
     var list=$id('exlist');list.insertBefore(row,list.firstChild);

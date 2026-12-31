@@ -411,7 +411,7 @@ $id('exform').addEventListener('submit',async function(e){
     if(!data.questions||!data.questions.length)data=await waitForExam(job);
     var qs=data.questions;
     if(!qs||!qs.length)throw new Error('التوليد ماحصلش. جرّب تاني.');
-    var row=document.createElement('a');row.className='erow';row.href='exam.ar.html';
+    var row=document.createElement('div');row.className='erow';
     row.innerHTML='<b></b><span>'+arNum(qs.length)+' أسئلة · '+m+'</span>';
     row.querySelector('b').textContent=t;
     var list=$id('exlist');list.insertBefore(row,list.firstChild);
