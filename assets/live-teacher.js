@@ -95,6 +95,13 @@
     save(list);
     return list;
   }
+  function metaLine(entry) {
+    var minutes = Number(entry.minutes);
+    var parts = [];
+    if (entry.count) parts.push(num(entry.count) + " " + T.questions);
+    if (minutes) parts.push(num(minutes) + " " + T.minutes);
+    return parts.join(" · ");
+  }
   function when(iso) {
     var date = new Date(iso);
     if (isNaN(date)) return "";
@@ -159,8 +166,7 @@
       row.href = EXAM_PAGE + "?e=" + entry.id;
       row.target = "_blank";
       row.rel = "noopener";
-      row.innerHTML =
-        "<b>" + esc(entry.title) + "</b><span>" + num(entry.count) + " " + T.questions + " · " + esc(entry.meta || "") + "</span>";
+      row.innerHTML = "<b>" + esc(entry.title) + "</b><span>" + esc(metaLine(entry)) + "</span>";
       holder.insertBefore(row, holder.firstChild);
     });
   }
@@ -181,7 +187,7 @@
         return (
           '<article class="att-ex" data-live-exam="' + esc(entry.id) + '">' +
           '<div class="att-head"><div class="att-ht"><b>' + esc(entry.title) + "</b><span>" +
-          esc(entry.meta || "") + " · " + num(entry.count) + " " + T.questions + "</span></div>" +
+          esc(metaLine(entry)) + "</span></div>" +
           '<span class="att-count" id="lv-count-' + esc(entry.id) + '">…</span></div>' +
           '<div class="att-cols" id="lv-cols-' + esc(entry.id) + '"><div class="att-col"><div class="att-empty">' + esc(T.loading) + "</div></div></div></article>"
         );
@@ -271,6 +277,7 @@
           token: saved.token,
           title: saved.title || payload.title,
           meta: payload.meta || "",
+          minutes: Math.round((Number(payload.durationSeconds) || 600) / 60),
           count: saved.count,
           lang: saved.lang,
           createdAt: new Date().toISOString(),
@@ -301,7 +308,7 @@
           if (!data || !data.exam) return;
           var list = load().map(function (item) {
             if (item.id !== id) return item;
-            return { id: id, token: token, title: data.exam.title, meta: data.exam.meta || "", count: data.exam.count, lang: data.exam.lang, createdAt: item.createdAt };
+            return { id: id, token: token, title: data.exam.title, meta: data.exam.meta || "", minutes: Math.round((data.exam.durationSeconds || 600) / 60), count: data.exam.count, lang: data.exam.lang, createdAt: item.createdAt };
           });
           save(list);
           renderList();
