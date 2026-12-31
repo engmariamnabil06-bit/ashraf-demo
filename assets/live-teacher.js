@@ -46,11 +46,11 @@
         worst: "أقل",
         loading: "بنقرا النتايج…",
         noExams: "لسه مفيش امتحانات. ولّد امتحان من مادتك، وابعت اللينك للطلبة، ونتايجهم هتظهر هنا.",
-        demoRows: "امتحان الدرس الأول — حضارة مصر القديمة",
+        noExamsShort: "لسه مفيش امتحانات.",
+        classResultsNote: "النتايج الحقيقية للطلبة اللي سلّموا هتظهر هنا.",
+        noClassResults: "النتايج هتظهر هنا بعد ما الطلبة يسلّموا أول امتحان.",
         questions: "أسئلة",
         minutes: "دقايق",
-        marks: "درجة",
-        sample: "نموذج",
       }
     : {
         linkTitle: "The exam link for the class — send it and they enter their name",
@@ -73,11 +73,11 @@
         worst: "Lowest",
         loading: "Reading the results…",
         noExams: "No exams yet. Generate one from your material, send the class its link, and their results appear here.",
-        demoRows: "Lesson one exam: ancient Egyptian civilisation",
+        noExamsShort: "No exams yet.",
+        classResultsNote: "Real results from students who hand in will appear here.",
+        noClassResults: "Results will appear here after students hand in their first exam.",
         questions: "questions",
         minutes: "minutes",
-        marks: "marks",
-        sample: "sample",
       };
 
   var ARD = "٠١٢٣٤٥٦٧٨٩";
@@ -173,9 +173,16 @@
     var list = load();
     var holder = document.getElementById("exlist");
     if (!holder) return;
-    var staticRow = holder.querySelector(".erow");
-    if (staticRow) staticRow.setAttribute("data-sample", "1");
     holder.querySelectorAll("[data-live-exam]").forEach(function (el) { el.remove(); });
+    holder.querySelectorAll("[data-empty-state]").forEach(function (el) { el.remove(); });
+    if (!list.length) {
+      var empty = document.createElement("div");
+      empty.className = "att-empty";
+      empty.setAttribute("data-empty-state", "1");
+      empty.textContent = T.noExamsShort;
+      holder.appendChild(empty);
+      return;
+    }
     list.forEach(function (entry) {
       var row = document.createElement("a");
       row.className = "erow";
@@ -188,17 +195,62 @@
     });
   }
 
+  function classResultDate(value) {
+    var date = new Date(value);
+    if (isNaN(date.getTime())) return "—";
+    return date.toLocaleDateString(AR ? "ar-EG" : "en-GB", { day: "2-digit", month: "long" });
+  }
+
+  function summaryRows(stats) {
+    stats = stats || {};
+    function score(value) { return value == null ? "—" : num(value) + "%"; }
+    return '<div class="att-row"><div class="att-l"><b>' + esc(T.average) + "</b></div><span class=\"att-score\">" + score(stats.average) + "</span></div>" +
+      '<div class="att-row"><div class="att-l"><b>' + esc(T.best) + "</b></div><span class=\"att-score\">" + score(stats.best) + "</span></div>" +
+      '<div class="att-row"><div class="att-l"><b>' + esc(T.worst) + "</b></div><span class=\"att-score\">" + score(stats.worst) + "</span></div>";
+  }
+
+  function summaryColumn(count, stats) {
+    return '<div class="att-col" style="border-inline-start:1px dashed rgba(243,239,231,.16);padding-inline-start:clamp(12px,2vw,22px)">' +
+      '<div class="att-h"><span>' + esc(T.summary) + "</span><i>" + num(count) + "</i></div>" + summaryRows(stats) + "</div>";
+  }
+
+  function renderClassResults(results) {
+    var holder = document.getElementById("class-results-list");
+    var note = document.getElementById("class-results-note");
+    if (!holder) return;
+    var rows = (results || []).slice().sort(function (a, b) {
+      return Date.parse(b.submittedAt || "") - Date.parse(a.submittedAt || "");
+    }).slice(0, 3);
+    if (note) note.textContent = rows.length ? T.classResultsNote : T.noClassResults;
+    while (rows.length < 3) rows.push(null);
+    holder.innerHTML = rows.map(function (result) {
+      if (!result) {
+        return '<div class="smp-row"><div class="smp-top"><b>—</b><span class="smp-sc">—</span></div>' +
+          '<div class="smp-bar"><i style="width:0%"></i></div><div class="smp-meta"><span>—</span><span>—</span><span>—</span></div></div>';
+      }
+      var total = Number(result.total) || 0;
+      var score = Number(result.score);
+      var pct = total ? Math.round((score / total) * 100) : 0;
+      var exam = result.exam || {};
+      return '<div class="smp-row"><div class="smp-top"><b>' + esc(result.name) + '</b><span class="smp-sc">' + num(pct) + '%</span></div>' +
+        '<div class="smp-bar"><i style="width:' + pct + '%"></i></div><div class="smp-meta"><span>' + esc(exam.grade || "—") + '</span><span>' +
+        esc(exam.title || "—") + '</span><span>' + esc(classResultDate(result.submittedAt)) + '</span></div></div>';
+    }).join("");
+  }
+
   function renderAttendance() {
     var list = load();
     var holder = document.getElementById("att");
     if (!holder) return;
     var note = document.getElementById("att-note");
     if (note) note.textContent = T.realNote;
+    var classResults = [];
+    renderClassResults(classResults);
     if (!list.length) {
       holder.innerHTML =
-        '<article class="att-ex"><div class="att-cols"><div class="att-col"><div class="att-empty">' +
-        esc(T.noExams) +
-        "</div></div></div></article>";
+        '<article class="att-ex"><div class="att-cols">' +
+        '<div class="att-col"><div class="att-h"><span>' + esc(T.submitted) + '</span><i>0</i></div><div class="att-empty">' + esc(T.noExams) + '</div></div>' +
+        summaryColumn(0, {}) + '</div></article>';
       return;
     }
     holder.innerHTML = list
@@ -208,7 +260,8 @@
           '<div class="att-head"><div class="att-ht"><b>' + esc(entry.title) + "</b><span>" +
           esc(metaLine(entry)) + "</span></div>" +
           '<span class="att-count" id="lv-count-' + esc(entry.id) + '">…</span></div>' +
-          '<div class="att-cols" id="lv-cols-' + esc(entry.id) + '"><div class="att-col"><div class="att-empty">' + esc(T.loading) + "</div></div></div></article>"
+          '<div class="att-cols" id="lv-cols-' + esc(entry.id) + '"><div class="att-col"><div class="att-empty">' + esc(T.loading) + "</div></div>" +
+          summaryColumn(0, {}) + '</div></article>'
         );
       })
       .join("");
@@ -221,38 +274,40 @@
           var count = document.getElementById("lv-count-" + entry.id);
           if (!cols || !count) return;
           if (!data || !data.submissions) {
-            cols.innerHTML = '<div class="att-col"><div class="att-empty">' + esc(T.failed) + "</div></div>";
+            cols.innerHTML = '<div class="att-col"><div class="att-empty">' + esc(T.failed) + "</div></div>" + summaryColumn(0, {});
             return;
           }
           var total = (data.exam && data.exam.count) || entry.count;
           count.innerHTML = "<b>" + num(data.submissions.length) + "</b> / <b>" + num(total) + "</b> " + esc(T.submitted);
-          if (!data.submissions.length) {
-            cols.innerHTML = '<div class="att-col"><div class="att-empty">' + esc(T.none) + "</div></div>";
-            return;
+          if (data.submissions.length) {
+            data.submissions.forEach(function (sub) {
+              classResults.push({
+                name: sub.name,
+                score: sub.score,
+                total: sub.total,
+                submittedAt: sub.submittedAt,
+                exam: data.exam || {},
+              });
+            });
+            renderClassResults(classResults);
           }
-          var rows = data.submissions
-            .map(function (sub) {
-              var pct = sub.total ? Math.round((sub.score / sub.total) * 100) : 0;
-              return (
-                '<div class="att-row"><div class="att-l"><b>' + esc(sub.name) + "</b>" +
-                '<div class="att-bar"><i style="width:' + pct + '%"></i></div>' +
-                '<small style="color:var(--ink-3);font-size:11px">' + esc(when(sub.submittedAt)) + "</small></div>" +
-                '<span class="att-score">' + num(sub.score) + "/" + num(sub.total) + " · " + num(pct) + "%</span></div>"
-              );
-            })
-            .join("");
           var stats = data.stats || {};
-          var summary =
-            '<div class="att-row"><div class="att-l"><b>' + esc(T.average) + "</b></div><span class=\"att-score\">" + num(stats.average == null ? "–" : stats.average) + "%</span></div>" +
-            '<div class="att-row"><div class="att-l"><b>' + esc(T.best) + "</b></div><span class=\"att-score\">" + num(stats.best == null ? "–" : stats.best) + "%</span></div>" +
-            '<div class="att-row"><div class="att-l"><b>' + esc(T.worst) + "</b></div><span class=\"att-score\">" + num(stats.worst == null ? "–" : stats.worst) + "%</span></div>";
+          var rows = data.submissions.length
+            ? data.submissions.map(function (sub) {
+                var pct = sub.total ? Math.round((sub.score / sub.total) * 100) : 0;
+                return '<div class="att-row"><div class="att-l"><b>' + esc(sub.name) + "</b>" +
+                  '<div class="att-bar"><i style="width:' + pct + '%"></i></div>' +
+                  '<small style="color:var(--ink-3);font-size:11px">' + esc(when(sub.submittedAt)) + "</small></div>" +
+                  '<span class="att-score">' + num(sub.score) + "/" + num(sub.total) + " · " + num(pct) + "%</span></div>";
+              }).join("")
+            : '<div class="att-empty">' + esc(T.none) + "</div>";
           cols.innerHTML =
             '<div class="att-col"><div class="att-h"><span>' + esc(T.submitted) + "</span><i>" + num(data.submissions.length) + "</i></div>" + rows + "</div>" +
-            '<div class="att-col" style="border-inline-start:1px dashed rgba(243,239,231,.16);padding-inline-start:clamp(12px,2vw,22px)"><div class="att-h"><span>' + esc(T.summary) + "</span><i>" + num(data.submissions.length) + "</i></div>" + summary + "</div>";
+            summaryColumn(data.submissions.length, stats);
         })
         .catch(function () {
           var cols = document.getElementById("lv-cols-" + entry.id);
-          if (cols) cols.innerHTML = '<div class="att-col"><div class="att-empty">' + esc(T.failed) + "</div></div>";
+          if (cols) cols.innerHTML = '<div class="att-col"><div class="att-empty">' + esc(T.failed) + "</div></div>" + summaryColumn(0, {});
         });
     });
   }
