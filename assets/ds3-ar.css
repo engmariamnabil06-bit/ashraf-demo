@@ -553,3 +553,29 @@ a.erow:hover b{color:var(--gold-2)}
   .langsw{height:30px;padding:2px}
   .langsw span,.langsw a{height:24px;padding:0 8px;font-size:11px}
 }
+
+/* ---- exam attendance: who sat the exam and who did not (demo sample) ---- */
+.att{display:grid;gap:12px}
+.att-ex{border:1px solid var(--line-2);background:rgba(5,8,9,.45);padding:clamp(14px,1.8vw,18px)}
+.att-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line-2)}
+.att-ht{min-width:0}
+.att-ht b{display:block;font-size:14.5px;font-weight:600;color:#fff;line-height:1.55}
+.att-ht span{display:block;font-size:11.5px;color:rgba(243,239,231,.45);margin-top:5px}
+.att-count{font-size:12px;color:var(--ink-3);white-space:nowrap;border:1px solid var(--line);padding:5px 11px}
+.att-count b{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+.att-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,22px);margin-top:14px}
+.att-col{min-width:0}
+.att-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;letter-spacing:.05em;color:rgba(243,239,231,.55);margin-bottom:4px}
+.att-h i{font-style:normal;color:var(--gold);font-variant-numeric:tabular-nums}
+.att-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line-2)}
+.att-h + .att-row{border-top:0}
+.att-l{min-width:0;flex:1}
+.att-l b{display:block;font-size:13px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.att-bar{height:4px;margin-top:7px;background:rgba(243,239,231,.1);overflow:hidden;max-width:170px}
+.att-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+.att-score{font-size:12px;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+.att-col-miss{border-inline-start:1px dashed rgba(243,239,231,.16);padding-inline-start:clamp(12px,2vw,22px);background:repeating-linear-gradient(135deg,rgba(217,164,91,.045) 0 7px,transparent 7px 15px)}
+.att-row.miss .att-l b{color:var(--ink-2);font-weight:400}
+.att-tag{display:inline-block;font-size:10.5px;letter-spacing:.03em;color:rgba(243,239,231,.52);border:1px dashed rgba(243,239,231,.22);padding:2px 7px;white-space:nowrap}
+.att-empty{font-size:12.5px;color:var(--ink-3);padding:11px 8px;border:1px dashed rgba(243,239,231,.12);text-align:center;margin-top:6px}
+@media (max-width:700px){.att-cols{grid-template-columns:1fr}.att-col-miss{border-inline-start:0;padding-inline-start:0;border-top:1px dashed rgba(243,239,231,.16);padding-top:12px;margin-top:6px}}
