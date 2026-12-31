@@ -61,7 +61,7 @@
       <div class="dmain">
         <div class="panel">
           <h3>اعمل امتحان</h3>
-          <p class="smp-note" style="margin:-6px 0 14px">ارفع مادتك (PDF أو Word أو صورة صفحة)، والامتحان بيتولّد من محتواها وبينزل في قايمة امتحاناتك.</p>
+          <p class="smp-note" id="lead" style="margin:-6px 0 14px">ارفع مادتك (PDF أو Word أو صورة صفحة)، والامتحان بيتولّد من محتواها وبينزل في قايمة امتحاناتك.</p>
           <form class="form-grid" id="exform" novalidate>
             <div class="field full"><label for="t">اسم الامتحان</label><input id="t" placeholder="اكتب اسم الامتحان، مثال: امتحان الدرس الأول" required><span class="fld-err" id="terr" hidden style="color:#E08A6B;font-size:13px;margin-top:6px">اكتب اسم الامتحان الأول</span></div>
             <div class="field"><label for="g">الصف</label><select id="g"><option>أولى ثانوي</option><option>تانية ثانوي</option><option>تالتة ثانوي</option></select></div>
@@ -261,6 +261,7 @@ if(DEMO){
   var sn=$id('simnote');if(sn)sn.hidden=false;
   var gh=$id('ghead');if(gh)gh.textContent='الامتحان اللي اتولد';
   var ups=document.querySelector('.up-txt small');if(ups)ups.textContent='PDF · Word · صورة صفحة — الديمو مش بيقرا الملف، بيعرض الشكل بس';
+  var ld=$id('lead');if(ld)ld.textContent='ارفع مادتك أو اختار الوحدة، والامتحان بيتولّد منها وبينزل في قايمة امتحاناتك جاهز يتفتح للطلبة.';
 }
 function fmtSize(b){return b>=1048576?(b/1048576).toFixed(1)+' م.ب':Math.max(1,Math.round(b/1024))+' ك.ب'}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
