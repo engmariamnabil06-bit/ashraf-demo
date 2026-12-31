@@ -61,7 +61,7 @@
       <div class="dmain">
         <div class="panel">
           <h3>Set an exam</h3>
-          <p class="smp-note" style="margin:-6px 0 14px">Upload your material or pick a unit, and the exam is generated from it and drops into your exam list ready to open to students.</p>
+          <p class="smp-note" style="margin:-6px 0 14px">Upload your material (PDF, Word or a photo of a page) and the exam is generated from its content and drops into your exam list.</p>
           <form class="form-grid" id="exform" novalidate>
             <div class="field full"><label for="t">Exam name</label><input id="t" placeholder="Type the exam name, e.g. Lesson one exam" required><span class="fld-err" id="terr" hidden style="color:#E08A6B;font-size:13px;margin-top:6px">Give the exam a name first</span></div>
             <div class="field"><label for="g">Grade</label><select id="g"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></div>
@@ -74,7 +74,7 @@
                 <input type="file" id="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.heic">
                 <div class="up-in">
                   <span class="up-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
-                  <span class="up-txt"><b>Choose a file from your device</b><small>PDF · Word · page photo. The demo does not read the file, it shows the shape.</small></span>
+                  <span class="up-txt"><b>Choose a file from your device</b><small>PDF · Word · page photo — up to 3 MB</small></span>
                 </div>
               </div>
               <div class="up-file" id="fname" hidden>
@@ -84,13 +84,12 @@
                 <button type="button" class="up-x" id="fclear" aria-label="Remove the file">×</button>
               </div>
             </div>
-            <div class="full"><button class="btn btn-solid" type="submit">Generate the exam</button></div>
+            <div class="full"><button class="btn btn-solid" type="submit" id="gobtn">Generate the exam</button><p id="fmsg" hidden style="margin-top:10px;font-size:13.5px;line-height:1.7"></p></div>
           </form>
         </div>
 
         <div class="panel" id="genpanel" hidden>
-          <h3>The exam it generated <span class="smp-tag">Static demo</span></h3>
-          <p class="sim-note"><b>No file is read and no AI call is made:</b> this demo is static, and the questions below are written for the unit you picked. This is the shape the real platform produces when it reads your file and generates the questions from it.</p>
+          <h3>The exam it generated from your file</h3>
           <div class="gen-head">
             <div><b id="gtitle"></b><span class="gen-meta" id="gmeta"></span></div>
             <span class="gen-src" id="gsrc"></span>
@@ -253,29 +252,7 @@
 var SAMPLE=['Sample student 1','Sample student 2','Sample student 3','Sample student 4','Sample student 5'];
 function $id(s){return document.getElementById(s)}
 function fmtSize(b){return b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
-var BANK={
-'Ancient Egyptian civilisation':[
- {t:'What explains the rise of a centralised state in ancient Egypt?',o:['Frequent wars with neighbours','Dependence on the Nile flood for organised farming','Egypt lay far from the trade routes','A small population in the valley'],a:1,e:'The flood made farming organised, and organised farming needed a state to run the water, the land and the labour.'},
- {t:'Building the pyramids belongs to which period?',o:['The Old Kingdom','The Middle Kingdom','The New Kingdom','The Early Dynastic period'],a:0,e:'The pyramids are a mark of the Old Kingdom, when the central state was strong and its capital was Memphis.'},
- {t:'What is the name of the ancient Egyptian writing used to record the state administration and history?',o:['Cuneiform','Hieroglyphic','Demotic','Phoenician'],a:1,e:'Hieroglyphic is the writing of ancient Egypt. Cuneiform belonged to Mesopotamia, and Phoenician was a trading alphabet.'},
- {t:'What distinguished the New Kingdom?',o:['Egypt closing itself off inside the valley','Egyptian influence expanding and the age of the great temples','Moving the capital outside Egypt','Abolishing the army'],a:1,e:'The New Kingdom was the imperial age: influence reaching far, and big temples like Karnak and Abydos.'},
- {t:'What does mummification show about the ancient Egyptian?',o:['Knowledge of the body and how to preserve it','Interest in trade only','A rejection of the idea of resurrection','A shortage of materials'],a:0,e:'Mummification was not only ritual: it is anatomical and practical knowledge of preserving the body, tied to belief in the afterlife.'}
-],
-'Ancient Mesopotamia':[
- {t:'Who wrote in cuneiform first?',o:['The Romans','The Sumerians','The Phoenicians','The Greeks'],a:1,e:'Cuneiform began with the Sumerians in southern Mesopotamia, pressing a reed into clay.'},
- {t:'The law code of Hammurabi belongs to which state?',o:['Sumer','Akkad','Babylon','Assyria'],a:2,e:'Hammurabi was king of Babylon in the 18th century BC, and his code is the best known of the Mesopotamian law codes.'},
- {t:'What were the Phoenicians known for?',o:['Building the pyramids','Founding the Roman republic','Cuneiform writing','Sea trade and spreading the alphabet'],a:3,e:'Phoenician cities such as Tyre and Sidon lived on trade, and their alphabet is the ancestor of later alphabets.'},
- {t:'What was a ziggurat in Mesopotamia?',o:['A royal tomb','A stepped temple','A market square','A city wall'],a:1,e:'The ziggurat was a stepped temple platform and the religious centre of the Sumerian city.'},
- {t:'Mesopotamian civilisation grew between which two rivers?',o:['The Nile and the Jordan','The Indus and the Ganges','The Tigris and the Euphrates','The Danube and the Rhine'],a:2,e:'Mesopotamia means the land between the rivers: the Tigris and the Euphrates.'}
-],
-'Greek and Roman civilisation':[
- {t:'What did polis mean in Greece?',o:['The temple','The army','The city-state','The council of elders'],a:2,e:'The polis was the city-state, the political unit Greece was built on.'},
- {t:'Who founded Alexandria?',o:['Julius Caesar','Alexander the Great','Hammurabi','Pericles'],a:1,e:'Alexander founded the city in 331 BC, and it became the capital of Egypt under the Ptolemies.'},
- {t:'Where did the Ptolemies come from?',o:['Rome','Persia','Phoenicia','Macedonia and Greece'],a:3,e:'The Ptolemies were a Macedonian-Greek dynasty that ruled Egypt after Alexander.'},
- {t:'Which of these is a feature of Roman architecture?',o:['Arches and domes','Ziggurats','Obelisks only','Timber houses'],a:0,e:'Arches, vaults and domes carried Roman building, and concrete let them span wide spaces.'},
- {t:'Egypt became a Roman province after which battle?',o:['Marathon','Gaugamela','Zama','Actium (31 BC)'],a:3,e:'After Actium in 31 BC and the deaths of Antony and Cleopatra, Egypt became a Roman province in 30 BC.'}
-]
-};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function attBlock(name,meta){
   var el=document.createElement('article');el.className='att-ex';
   el.innerHTML='<div class="att-head"><div class="att-ht"><b></b><span></span></div><span class="att-count"><b>0</b> of <b>5</b> submitted</span></div>'
@@ -290,10 +267,40 @@ function attBlock(name,meta){
 function genQ(list){
   var L=['A','B','C','D'];
   return list.map(function(q,qi){
-    return '<div class="gen-q"><div class="gq-h"><span class="gq-n">Question '+(qi+1)+'</span><span class="gq-t">'+q.t+'</span></div><div class="gen-opts">'
-     +q.o.map(function(o,oi){var ok=oi===q.a;return '<div class="gen-opt'+(ok?' ok':'')+'"><i>'+L[oi]+'</i><span>'+o+'</span>'+(ok?'<em class="gen-ok">Correct answer</em>':'')+'</div>'}).join('')
-     +'</div><div class="gen-exp">'+q.e+'</div></div>';
+    return '<div class="gen-q"><div class="gq-h"><span class="gq-n">Question '+(qi+1)+'</span><span class="gq-t">'+esc(q.text)+'</span></div><div class="gen-opts">'
+     +q.options.map(function(o,oi){var ok=oi===q.correctIndex;return '<div class="gen-opt'+(ok?' ok':'')+'"><i>'+L[oi]+'</i><span>'+esc(o)+'</span>'+(ok?'<em class="gen-ok">Correct answer</em>':'')+'</div>'}).join('')
+     +'</div>'+(q.explanation?'<div class="gen-exp">'+esc(q.explanation)+'</div>':'')+'</div>';
   }).join('');
+}
+function setMsg(text,isErr){
+  var el=$id('fmsg');
+  if(!text){el.hidden=true;el.textContent='';return}
+  el.hidden=false;el.textContent=text;
+  el.style.color=isErr?'#E08A6B':'#D8CBB4';
+}
+function b64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1]||'')};r.onerror=rej;r.readAsDataURL(blob)})}
+function shrinkImage(f){return new Promise(function(res,rej){
+  var url=URL.createObjectURL(f),img=new Image();
+  img.onload=function(){
+    var max=1600,w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,s=Math.min(1,max/Math.max(w,h));
+    var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);
+    c.toBlob(function(b){b?res(b):rej(new Error('img'))},'image/jpeg',0.85);
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('img'))};
+  img.src=url;
+})}
+var MAXB=3.2*1024*1024;
+async function payloadFor(f){
+  var isImg=/^image\//.test(f.type)||/\.(png|jpe?g|webp|heic|heif)$/i.test(f.name);
+  if(isImg){
+    var blob;
+    try{blob=await shrinkImage(f)}catch(e){throw new Error('The browser cannot open this photo. Save it as JPG, or upload it as a PDF.')}
+    return {fileName:f.name.replace(/\.[^.]+$/,'')+'.jpg',mime:'image/jpeg',data:await b64(blob)};
+  }
+  if(f.size>MAXB) throw new Error('The file is over 3 MB. Upload the part you want questions from, or photograph the pages.');
+  return {fileName:f.name,mime:f.type||'',data:await b64(f)};
 }
 (function(){
   var inp=$id('file'),box=$id('upbox'),row=$id('fname');
@@ -301,38 +308,74 @@ function genQ(list){
     var f=inp.files&&inp.files[0];
     if(!f){row.hidden=true;box.classList.remove('has');return}
     var ext=(f.name.split('.').pop()||'').toUpperCase();
-    $id('fext').textContent=/^(PNG|JPG|JPEG|WEBP|HEIC)$/.test(ext)?'IMG':(ext.slice(0,4)||'FILE');
+    $id('fext').textContent=/^(PNG|JPG|JPEG|WEBP|HEIC|HEIF)$/.test(ext)?'IMG':(ext.slice(0,4)||'FILE');
     $id('fn').textContent=f.name;
     $id('fs').textContent=fmtSize(f.size);
     row.hidden=false;box.classList.add('has');
   });
   $id('fclear').addEventListener('click',function(){inp.value='';row.hidden=true;box.classList.remove('has')});
 })();
-$id('exform').addEventListener('submit',function(e){
+function newJob(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2)}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function waitForExam(job){
+  for(var i=0;i<70;i++){
+    await sleep(2500);
+    var r=await fetch('/api/exam?job='+encodeURIComponent(job),{cache:'no-store'}).catch(function(){return null});
+    if(!r)continue;
+    if(r.status===404){if(i>2)break;continue}
+    var d=await r.json().catch(function(){return null});
+    if(!d)continue;
+    if(d.status==='done')return d;
+    if(d.status==='error')throw new Error(d.error||'Generation did not go through. Try again.');
+  }
+  throw new Error('Generation took longer than expected. Try again, or ask for fewer questions.');
+}
+var BUSY=false;
+$id('exform').addEventListener('submit',async function(e){
   e.preventDefault();
-  var t=$id('t').value.trim(), g=$id('g').value, u=$id('u').value, n=$id('n').value, m=$id('m').value;
+  if(BUSY)return;
+  var t=$id('t').value.trim(),g=$id('g').value,u=$id('u').value,n=$id('n').value,m=$id('m').value;
   if(!t){$id('terr').hidden=false;$id('t').focus();return}
   $id('terr').hidden=true;
   var f=$id('file').files&&$id('file').files[0];
-  var src=f?('From file: '+f.name):('From unit: '+u);
-  var row=document.createElement('a');row.className='erow';row.href='exam.html';
-  row.innerHTML='<b></b><span>'+n+' questions · '+m+' · opens the lesson-one sample</span>';
-  row.querySelector('b').textContent=t;
-  var list=$id('exlist');
-  list.insertBefore(row,list.firstChild);
-  var att=$id('att');
-  if(att)att.insertBefore(attBlock(t,src+' · '+n+' questions · '+m),att.firstChild);
-  var qs=BANK[u]||[];
-  $id('gtitle').textContent=t;
-  $id('gmeta').textContent=g+' · '+u+' · '+qs.length+' questions shown · '+m;
-  $id('gsrc').textContent=src;
-  $id('gq').innerHTML=genQ(qs);
-  $id('ghint').textContent=(parseInt(n,10)!==qs.length)?('This demo has '+qs.length+' written questions per unit, so it shows '+qs.length+'. The count you picked applies when the questions are really generated from the file.'):'';
-  var p=$id('genpanel');p.hidden=false;
-  p.scrollIntoView({behavior:'smooth',block:'start'});
-  $id('t').value='';
-  row.style.borderTop='1px solid rgba(217,164,91,.45)';
-  setTimeout(function(){row.style.borderTop='1px solid var(--line-2)'},1600);
+  if(!f){setMsg('Upload your material first: the questions come from your own file, not a ready-made bank.',true);$id('file').focus();return}
+  BUSY=true;
+  var btn=$id('gobtn'),label=btn.textContent;
+  btn.disabled=true;btn.textContent='Reading the file and generating…';
+  setMsg('Reading "'+f.name+'" and writing '+n+' questions from it. This takes 20 to 60 seconds.',false);
+  try{
+    var payload=await payloadFor(f);
+    var job=newJob();
+    var res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      fileName:payload.fileName,mime:payload.mime,data:payload.data,count:parseInt(n,10),lang:'en',grade:g,unit:u,title:t,job:job
+    })});
+    var data=await res.json().catch(function(){return {}});
+    if(!res.ok)throw new Error(data.error||'Generation did not go through. Try again.');
+    if(!data.questions||!data.questions.length)data=await waitForExam(job);
+    var qs=data.questions;
+    if(!qs||!qs.length)throw new Error('Generation did not go through. Try again.');
+    var row=document.createElement('a');row.className='erow';row.href='exam.html';
+    row.innerHTML='<b></b><span>'+qs.length+' questions · '+m+'</span>';
+    row.querySelector('b').textContent=t;
+    var list=$id('exlist');list.insertBefore(row,list.firstChild);
+    var att=$id('att');
+    if(att)att.insertBefore(attBlock(t,'From file: '+f.name+' · '+qs.length+' questions · '+m),att.firstChild);
+    $id('gtitle').textContent=t;
+    $id('gmeta').textContent=g+' · '+u+' · '+qs.length+' questions · '+m;
+    $id('gsrc').textContent='From file: '+f.name;
+    $id('gq').innerHTML=genQ(qs);
+    $id('ghint').textContent='These questions are written from "'+f.name+'". Check them before you open the exam to students.';
+    var p=$id('genpanel');p.hidden=false;
+    setMsg('',false);
+    p.scrollIntoView({behavior:'smooth',block:'start'});
+    $id('t').value='';
+    row.style.borderTop='1px solid rgba(217,164,91,.45)';
+    setTimeout(function(){row.style.borderTop='1px solid var(--line-2)'},1600);
+  }catch(err){
+    setMsg(err&&err.message?err.message:'Something went wrong. Try again.',true);
+  }finally{
+    BUSY=false;btn.disabled=false;btn.textContent=label;
+  }
 });
 </script>
 <script>addEventListener("load",function(){var h=location.hash;if(h&&h.length>1){document.querySelectorAll(".langsw a").forEach(function(a){a.setAttribute("href",a.getAttribute("href").split("#")[0]+h)})}})</script>
