@@ -353,6 +353,7 @@
         })
         .join("") +
       '<div class="exam-foot"><a class="btn btn-line" href="' + (LANG === "ar" ? "lesson.ar.html" : "lesson.html") + '">' + esc(T.backToLesson) + "</a></div>";
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   open();

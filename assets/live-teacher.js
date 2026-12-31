@@ -223,7 +223,7 @@
             '<div class="att-row"><div class="att-l"><b>' + esc(T.worst) + "</b></div><span class=\"att-score\">" + num(stats.worst == null ? "–" : stats.worst) + "%</span></div>";
           cols.innerHTML =
             '<div class="att-col"><div class="att-h"><span>' + esc(T.submitted) + "</span><i>" + num(data.submissions.length) + "</i></div>" + rows + "</div>" +
-            '<div class="att-col att-col-miss"><div class="att-h"><span>' + esc(T.summary) + "</span><i>" + num(data.submissions.length) + "</i></div>" + summary + "</div>";
+            '<div class="att-col" style="border-inline-start:1px dashed rgba(243,239,231,.16);padding-inline-start:clamp(12px,2vw,22px)"><div class="att-h"><span>' + esc(T.summary) + "</span><i>" + num(data.submissions.length) + "</i></div>" + summary + "</div>";
         })
         .catch(function () {
           var cols = document.getElementById("lv-cols-" + entry.id);
