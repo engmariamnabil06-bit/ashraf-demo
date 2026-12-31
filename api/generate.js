@@ -8,7 +8,8 @@
  * The key never reaches the browser: it is read here, from GEMINI_API_KEY.
  */
 
-import { generateExam, FAILURE_TEXT } from "../lib/generate.js";
+import { generateExam } from "../lib/generate.js";
+import { readRequest } from "../lib/request.js";
 
 export const config = { maxDuration: 60 };
 
@@ -18,46 +19,20 @@ export default async function handler(req, res) {
     return;
   }
 
-  const body = typeof req.body === "string" ? safeParse(req.body) : req.body || {};
-  const lang = body.lang === "en" ? "en" : "ar";
-  const t = FAILURE_TEXT[lang];
-
-  if (!body.fileName || !body.data) {
-    res.status(400).json({ error: t.unknown_kind });
-    return;
-  }
-
-  let bytes;
-  try {
-    bytes = Buffer.from(String(body.data), "base64");
-  } catch {
-    res.status(400).json({ error: t.unknown_kind });
-    return;
-  }
-
-  // 4.5 MB is the platform's request cap; anything bigger never arrives.
-  if (bytes.length > 4 * 1024 * 1024) {
-    res.status(413).json({ error: t.too_big });
+  const parsed = readRequest(req.body);
+  if (parsed.error) {
+    res.status(parsed.status || 400).json({ error: parsed.error });
     return;
   }
 
   try {
-    const result = await generateExam({
-      fileName: body.fileName,
-      mime: body.mime,
-      bytes,
-      count: body.count,
-      lang,
-      grade: body.grade,
-      unit: body.unit,
-      title: body.title,
-    });
+    const result = await generateExam(parsed.input);
     res.status(200).json(result);
   } catch (error) {
     const reason = error && error.reason;
     console.error("generate failed", reason, error && error.message);
     res.status(reason === "timeout" ? 504 : 502).json({
-      error: (error && error.message) || t.http,
+      error: (error && error.message) || "Generation failed.",
       reason: reason || "http",
     });
   }

@@ -315,6 +315,21 @@ async function payloadFor(f){
   });
   $id('fclear').addEventListener('click',function(){inp.value='';row.hidden=true;box.classList.remove('has')});
 })();
+function newJob(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2)}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function waitForExam(job){
+  for(var i=0;i<70;i++){
+    await sleep(2500);
+    var r=await fetch('/api/exam?job='+encodeURIComponent(job),{cache:'no-store'}).catch(function(){return null});
+    if(!r)continue;
+    if(r.status===404){if(i>2)break;continue}
+    var d=await r.json().catch(function(){return null});
+    if(!d)continue;
+    if(d.status==='done')return d;
+    if(d.status==='error')throw new Error(d.error||'Generation did not go through. Try again.');
+  }
+  throw new Error('Generation took longer than expected. Try again, or ask for fewer questions.');
+}
 var BUSY=false;
 $id('exform').addEventListener('submit',async function(e){
   e.preventDefault();
@@ -330,12 +345,15 @@ $id('exform').addEventListener('submit',async function(e){
   setMsg('Reading "'+f.name+'" and writing '+n+' questions from it. This takes 20 to 60 seconds.',false);
   try{
     var payload=await payloadFor(f);
+    var job=newJob();
     var res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      fileName:payload.fileName,mime:payload.mime,data:payload.data,count:parseInt(n,10),lang:'en',grade:g,unit:u,title:t
+      fileName:payload.fileName,mime:payload.mime,data:payload.data,count:parseInt(n,10),lang:'en',grade:g,unit:u,title:t,job:job
     })});
     var data=await res.json().catch(function(){return {}});
-    if(!res.ok||!data.questions||!data.questions.length)throw new Error(data.error||'Generation did not go through. Try again.');
+    if(!res.ok)throw new Error(data.error||'Generation did not go through. Try again.');
+    if(!data.questions||!data.questions.length)data=await waitForExam(job);
     var qs=data.questions;
+    if(!qs||!qs.length)throw new Error('Generation did not go through. Try again.');
     var row=document.createElement('a');row.className='erow';row.href='exam.html';
     row.innerHTML='<b></b><span>'+qs.length+' questions · '+m+'</span>';
     row.querySelector('b').textContent=t;
