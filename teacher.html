@@ -96,7 +96,7 @@
             <span class="gen-src" id="gsrc"></span>
           </div>
           <div id="gq"></div>
-          <div class="gen-foot"><a class="btn btn-line" href="exam.html">Student exam page (lesson one sample)</a><span class="gen-hint" id="ghint"></span></div>
+          <div class="gen-foot"><a class="btn btn-line" href="exam.html">Lesson one sample exam (example)</a><span class="gen-hint" id="ghint"></span></div>
         </div>
 
         <div class="panel">
@@ -106,8 +106,8 @@
           </div>
         </div>
         <div class="panel" id="att-panel">
-          <h3>Who sat the exam and who did not <span class="smp-tag">Sample data</span></h3>
-          <p class="smp-note">The names and marks below are sample data to show the layout, not real students, and not real marks. Once students have an account and submit, each exam fills its own lists.</p>
+          <h3>Who sat the exam and who did not <span class="smp-tag" id="att-tag">Sample data</span></h3>
+          <p class="smp-note" id="att-note">The names and marks below are sample data to show the layout, not real students, and not real marks. Once students have an account and submit, each exam fills its own lists.</p>
           <div class="att" id="att">
             <article class="att-ex">
               <div class="att-head">
@@ -349,19 +349,6 @@ async function payloadFor(f){
 })();
 function newJob(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2)}
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
-async function waitForExam(job){
-  for(var i=0;i<70;i++){
-    await sleep(2500);
-    var r=await fetch('/api/exam?job='+encodeURIComponent(job),{cache:'no-store'}).catch(function(){return null});
-    if(!r)continue;
-    if(r.status===404){if(i>2)break;continue}
-    var d=await r.json().catch(function(){return null});
-    if(!d)continue;
-    if(d.status==='done')return d;
-    if(d.status==='error')throw new Error(d.error||'Generation did not go through. Try again.');
-  }
-  throw new Error('Generation took longer than expected. Try again, or ask for fewer questions.');
-}
 function demoRun(t,g,u,n,m,f){
   var src=f?('From file: '+f.name):('From unit: '+u);
   var row=document.createElement('a');row.className='erow';row.href='exam.html';
@@ -405,15 +392,13 @@ $id('exform').addEventListener('submit',async function(e){
     if(res.status===404||res.status===405)throw new Error('Generation is not available on this link. Open the platform link that has the server and try there.');
     var data=await res.json().catch(function(){return {}});
     if(!res.ok)throw new Error(data.error||'Generation did not go through. Try again.');
-    if(!data.questions||!data.questions.length)data=await waitForExam(job);
     var qs=data.questions;
     if(!qs||!qs.length)throw new Error('Generation did not go through. Try again.');
-    var row=document.createElement('div');row.className='erow';
-    row.innerHTML='<b></b><span>'+qs.length+' questions · '+m+'</span>';
-    row.querySelector('b').textContent=t;
-    var list=$id('exlist');list.insertBefore(row,list.firstChild);
-    var att=$id('att');
-    if(att)att.insertBefore(attBlock(t,'From file: '+f.name+' · '+qs.length+' questions · '+m),att.firstChild);
+    try{
+      await window.AshrafExams.publish({title:t,lang:'en',grade:g,unit:u,meta:m,source:'From file: '+f.name,durationSeconds:(parseInt(m,10)||10)*60,questions:qs});
+    }catch(err){
+      setMsg(window.AshrafExams.message(err),true);
+    }
     $id('gtitle').textContent=t;
     $id('gmeta').textContent=g+' · '+u+' · '+qs.length+' questions · '+m;
     $id('gsrc').textContent='From file: '+f.name;
@@ -423,8 +408,6 @@ $id('exform').addEventListener('submit',async function(e){
     setMsg('',false);
     p.scrollIntoView({behavior:'smooth',block:'start'});
     $id('t').value='';
-    row.style.borderTop='1px solid rgba(217,164,91,.45)';
-    setTimeout(function(){row.style.borderTop='1px solid var(--line-2)'},1600);
   }catch(err){
     setMsg(err&&err.message?err.message:'Something went wrong. Try again.',true);
   }finally{
@@ -433,5 +416,6 @@ $id('exform').addEventListener('submit',async function(e){
 });
 </script>
 <script>addEventListener("load",function(){var h=location.hash;if(h&&h.length>1){document.querySelectorAll(".langsw a").forEach(function(a){a.setAttribute("href",a.getAttribute("href").split("#")[0]+h)})}})</script>
+<script src="assets/live-teacher.js?v=1" defer></script>
 </body>
 </html>

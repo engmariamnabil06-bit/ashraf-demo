@@ -96,7 +96,7 @@
             <span class="gen-src" id="gsrc"></span>
           </div>
           <div id="gq"></div>
-          <div class="gen-foot"><a class="btn btn-line" href="exam.ar.html">صفحة الامتحان للطالب (نموذج الدرس الأول)</a><span class="gen-hint" id="ghint"></span></div>
+          <div class="gen-foot"><a class="btn btn-line" href="exam.ar.html">نموذج امتحان الدرس الأول (مثال)</a><span class="gen-hint" id="ghint"></span></div>
         </div>
 
         <div class="panel">
@@ -106,8 +106,8 @@
           </div>
         </div>
         <div class="panel" id="att-panel">
-          <h3>مين دخل الامتحان ومين لأ <span class="smp-tag">بيانات تجريبية</span></h3>
-          <p class="smp-note">الأسماء والدرجات اللي تحت أمثلة على شكل القايمة بس — مش طلبة حقيقيين، والدرجات مش حقيقية. أول ما الطلبة يعملوا حساب على المنصة ويسلّموا الامتحان، القايمة بتتكتب لوحدها لكل امتحان.</p>
+          <h3>مين دخل الامتحان ومين لأ <span class="smp-tag" id="att-tag">بيانات تجريبية</span></h3>
+          <p class="smp-note" id="att-note">الأسماء والدرجات اللي تحت أمثلة على شكل القايمة بس — مش طلبة حقيقيين، والدرجات مش حقيقية. أول ما الطلبة يعملوا حساب على المنصة ويسلّموا الامتحان، القايمة بتتكتب لوحدها لكل امتحان.</p>
           <div class="att" id="att">
             <article class="att-ex">
               <div class="att-head">
@@ -352,19 +352,6 @@ async function payloadFor(f){
 })();
 function newJob(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2)}
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
-async function waitForExam(job){
-  for(var i=0;i<70;i++){
-    await sleep(2500);
-    var r=await fetch('/api/exam?job='+encodeURIComponent(job),{cache:'no-store'}).catch(function(){return null});
-    if(!r)continue;
-    if(r.status===404){if(i>2)break;continue}
-    var d=await r.json().catch(function(){return null});
-    if(!d)continue;
-    if(d.status==='done')return d;
-    if(d.status==='error')throw new Error(d.error||'التوليد ماحصلش. جرّب تاني.');
-  }
-  throw new Error('التوليد خد وقت أطول من المتوقع. جرّب تاني أو اطلب عدد أسئلة أقل.');
-}
 function demoRun(t,g,u,n,m,f){
   var src=f?('من ملف: '+f.name):('من وحدة: '+u);
   var row=document.createElement('a');row.className='erow';row.href='exam.ar.html';
@@ -408,15 +395,13 @@ $id('exform').addEventListener('submit',async function(e){
     if(res.status===404||res.status===405)throw new Error('التوليد مش متاح على اللينك ده. افتح لينك المنصة اللي عليه السيرفر وجرّب من هناك.');
     var data=await res.json().catch(function(){return {}});
     if(!res.ok)throw new Error(data.error||'التوليد ماحصلش. جرّب تاني.');
-    if(!data.questions||!data.questions.length)data=await waitForExam(job);
     var qs=data.questions;
     if(!qs||!qs.length)throw new Error('التوليد ماحصلش. جرّب تاني.');
-    var row=document.createElement('div');row.className='erow';
-    row.innerHTML='<b></b><span>'+arNum(qs.length)+' أسئلة · '+m+'</span>';
-    row.querySelector('b').textContent=t;
-    var list=$id('exlist');list.insertBefore(row,list.firstChild);
-    var att=$id('att');
-    if(att)att.insertBefore(attBlock(t,'من ملف: '+f.name+' · '+arNum(qs.length)+' أسئلة · '+m),att.firstChild);
+    try{
+      await window.AshrafExams.publish({title:t,lang:'ar',grade:g,unit:u,meta:m,source:'من ملف: '+f.name,durationSeconds:(toNum(m)||10)*60,questions:qs});
+    }catch(err){
+      setMsg(window.AshrafExams.message(err),true);
+    }
     $id('gtitle').textContent=t;
     $id('gmeta').textContent=g+' · '+u+' · '+arNum(qs.length)+' أسئلة · '+m;
     $id('gsrc').textContent='من ملف: '+f.name;
@@ -426,8 +411,6 @@ $id('exform').addEventListener('submit',async function(e){
     setMsg('',false);
     p.scrollIntoView({behavior:'smooth',block:'start'});
     $id('t').value='';
-    row.style.borderTop='1px solid rgba(217,164,91,.45)';
-    setTimeout(function(){row.style.borderTop='1px solid var(--line-2)'},1600);
   }catch(err){
     setMsg(err&&err.message?err.message:'حصلت مشكلة. جرّب تاني.',true);
   }finally{
@@ -436,5 +419,6 @@ $id('exform').addEventListener('submit',async function(e){
 });
 </script>
 <script>addEventListener("load",function(){var h=location.hash;if(h&&h.length>1){document.querySelectorAll(".langsw a").forEach(function(a){a.setAttribute("href",a.getAttribute("href").split("#")[0]+h)})}})</script>
+<script src="assets/live-teacher.js?v=1" defer></script>
 </body>
 </html>

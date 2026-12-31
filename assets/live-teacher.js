@@ -1,0 +1,320 @@
+/**
+ * The teacher's side of a real exam: the link to send the class, and the class's results.
+ *
+ * A generated exam is saved on the server first, then the page shows the student link and
+ * keeps { id, teacher key } in this browser so the panel can read that exam's submissions.
+ * A teacher opening the panel on another device can add an exam back with the results link
+ * (teacher.html?e=<id>&t=<key>).
+ */
+(function () {
+  var LANG = (document.documentElement.lang || "").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
+  var AR = LANG === "ar";
+  var STORE = "ashraf.exams.v1";
+  var EXAM_PAGE = AR ? "exam.ar.html" : "exam.html";
+
+  var T = AR
+    ? {
+        linkTitle: "لينك الامتحان للطلبة — ابعتهم يفتحوه ويكتبوا اسمهم",
+        copy: "انسخ اللينك",
+        copied: "اتنسخ",
+        open: "افتحه",
+        results: "لينك النتايج (الخاص بيك انت)",
+        saved: "الامتحان اتحفظ، وبقى ليه لينك للطلبة.",
+        storeDown: "التخزين مش متظبط على السيرفر دلوقتي، فالامتحان مش هيتحفظ.",
+        busy: "في امتحانات كتير اتولدت في وقت قصير. جرّب بعد شوية.",
+        failed: "الامتحان اتولد بس مش اتحفظ، فمش هينفع الطلبة يفتحوه. جرّب تولّده تاني.",
+        realTag: "بيانات حقيقية",
+        realNote: "اللي تحت ده اللي الطلبة سلّموه فعلاً من موبايلاتهم. النتيجة بتظهر هنا أول ما يسلموا.",
+        refresh: "حدّث النتايج",
+        submitted: "سلّموا",
+        none: "لسه محدش سلّم الامتحان ده.",
+        summary: "ملخص",
+        average: "المتوسط",
+        best: "أعلى",
+        worst: "أقل",
+        loading: "بنقرا النتايج…",
+        demoRows: "امتحان الدرس الأول — حضارة مصر القديمة",
+        questions: "أسئلة",
+        minutes: "دقايق",
+        marks: "درجة",
+        sample: "نموذج",
+      }
+    : {
+        linkTitle: "The exam link for the class — send it and they enter their name",
+        copy: "Copy the link",
+        copied: "Copied",
+        open: "Open it",
+        results: "Results link (yours only)",
+        saved: "The exam is saved and has a link for students.",
+        storeDown: "Exam storage is not set up on this server right now, so the exam cannot be saved.",
+        busy: "Too many exams generated in a short time. Try again in a bit.",
+        failed: "The exam was generated but not saved, so students cannot open it. Generate it again.",
+        realTag: "Real data",
+        realNote: "Below is what students actually handed in from their own phones. A result appears here as soon as they submit.",
+        refresh: "Refresh results",
+        submitted: "submitted",
+        none: "Nobody has submitted this exam yet.",
+        summary: "Summary",
+        average: "Average",
+        best: "Best",
+        worst: "Lowest",
+        loading: "Reading the results…",
+        demoRows: "Lesson one exam: ancient Egyptian civilisation",
+        questions: "questions",
+        minutes: "minutes",
+        marks: "marks",
+        sample: "sample",
+      };
+
+  var ARD = "٠١٢٣٤٥٦٧٨٩";
+  function num(value) {
+    var s = String(value);
+    return AR ? s.replace(/[0-9]/g, function (d) { return ARD[+d]; }) : s;
+  }
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function load() {
+    try {
+      var list = JSON.parse(localStorage.getItem(STORE) || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+  function save(list) {
+    try {
+      localStorage.setItem(STORE, JSON.stringify(list.slice(0, 40)));
+    } catch (e) {}
+  }
+  function remember(entry) {
+    var list = load().filter(function (item) { return item.id !== entry.id; });
+    list.unshift(entry);
+    save(list);
+    return list;
+  }
+  function when(iso) {
+    var date = new Date(iso);
+    if (isNaN(date)) return "";
+    var now = new Date();
+    var sameDay = date.toDateString() === now.toDateString();
+    var time = date.toLocaleTimeString(AR ? "ar-EG" : "en-GB", { hour: "2-digit", minute: "2-digit" });
+    if (sameDay) return time;
+    return date.toLocaleDateString(AR ? "ar-EG" : "en-GB", { day: "2-digit", month: "2-digit" }) + " · " + time;
+  }
+
+  function linkBlock(saved) {
+    var panel = document.getElementById("genpanel");
+    if (!panel) return;
+    var foot = panel.querySelector(".gen-foot");
+    if (!foot) return;
+    var old = document.getElementById("lv-link");
+    if (old) old.remove();
+    var studentUrl = location.origin + "/" + EXAM_PAGE + "?e=" + saved.id;
+    var resultsUrl = location.origin + "/" + location.pathname.split("/").pop() + "?e=" + saved.id + "&t=" + saved.token;
+    var box = document.createElement("div");
+    box.id = "lv-link";
+    box.style.cssText = "flex:1 1 100%;border:1px solid rgba(217,164,91,.35);background:rgba(217,164,91,.06);padding:12px 14px;margin-top:4px";
+    box.innerHTML =
+      '<div style="font-size:12px;letter-spacing:.04em;color:rgba(243,239,231,.62);margin-bottom:8px">' + esc(T.linkTitle) + "</div>" +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
+      '<input id="lv-link-input" readonly value="' + esc(studentUrl) + '" style="flex:1 1 220px;min-width:0;background:rgba(5,8,9,.75);border:1px solid rgba(243,239,231,.16);color:#fff;font-family:inherit;font-size:13px;padding:10px 12px" dir="ltr">' +
+      '<button type="button" class="btn btn-solid" id="lv-copy">' + esc(T.copy) + "</button>" +
+      '<a class="btn btn-line" id="lv-open" href="' + esc(studentUrl) + '" target="_blank" rel="noopener">' + esc(T.open) + "</a>" +
+      "</div>" +
+      '<div style="font-size:11.5px;color:rgba(243,239,231,.45);margin-top:9px"><a id="lv-results-link" href="' + esc(resultsUrl) + '" style="color:var(--gold-2)">' + esc(T.results) + "</a></div>";
+    foot.insertBefore(box, foot.firstChild);
+    var input = document.getElementById("lv-link-input");
+    document.getElementById("lv-copy").addEventListener("click", function () {
+      input.select();
+      input.setSelectionRange(0, input.value.length);
+      var done = function () {
+        var button = document.getElementById("lv-copy");
+        var label = button.textContent;
+        button.textContent = T.copied;
+        setTimeout(function () { button.textContent = label; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(input.value).then(done, function () { document.execCommand("copy"); done(); });
+      } else {
+        document.execCommand("copy");
+        done();
+      }
+    });
+  }
+
+  function renderList() {
+    var list = load();
+    var holder = document.getElementById("exlist");
+    if (!holder) return;
+    var staticRow = holder.querySelector(".erow");
+    if (staticRow) staticRow.setAttribute("data-sample", "1");
+    holder.querySelectorAll("[data-live-exam]").forEach(function (el) { el.remove(); });
+    list.forEach(function (entry) {
+      var row = document.createElement("a");
+      row.className = "erow";
+      row.setAttribute("data-live-exam", entry.id);
+      row.href = EXAM_PAGE + "?e=" + entry.id;
+      row.target = "_blank";
+      row.rel = "noopener";
+      row.innerHTML =
+        "<b>" + esc(entry.title) + "</b><span>" + num(entry.count) + " " + T.questions + " · " + esc(entry.meta || "") + "</span>";
+      holder.insertBefore(row, holder.firstChild);
+    });
+  }
+
+  function attHeader(realCount) {
+    var tag = document.getElementById("att-tag");
+    var note = document.getElementById("att-note");
+    if (tag && realCount) tag.textContent = T.realTag;
+    if (note && realCount) note.textContent = T.realNote;
+  }
+
+  function renderAttendance() {
+    var list = load();
+    var holder = document.getElementById("att");
+    if (!holder || !list.length) return;
+    holder.innerHTML = list
+      .map(function (entry) {
+        return (
+          '<article class="att-ex" data-live-exam="' + esc(entry.id) + '">' +
+          '<div class="att-head"><div class="att-ht"><b>' + esc(entry.title) + "</b><span>" +
+          esc(entry.meta || "") + " · " + num(entry.count) + " " + T.questions + "</span></div>" +
+          '<span class="att-count" id="lv-count-' + esc(entry.id) + '">…</span></div>' +
+          '<div class="att-cols" id="lv-cols-' + esc(entry.id) + '"><div class="att-col"><div class="att-empty">' + esc(T.loading) + "</div></div></div></article>"
+        );
+      })
+      .join("");
+
+    list.forEach(function (entry) {
+      fetch("/api/exam?id=" + encodeURIComponent(entry.id) + "&t=" + encodeURIComponent(entry.token), { cache: "no-store" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          var cols = document.getElementById("lv-cols-" + entry.id);
+          var count = document.getElementById("lv-count-" + entry.id);
+          if (!cols || !count) return;
+          if (!data || !data.submissions) {
+            cols.innerHTML = '<div class="att-col"><div class="att-empty">' + esc(T.failed) + "</div></div>";
+            return;
+          }
+          var total = (data.exam && data.exam.count) || entry.count;
+          count.innerHTML = "<b>" + num(data.submissions.length) + "</b> / <b>" + num(total) + "</b> " + esc(T.submitted);
+          if (!data.submissions.length) {
+            cols.innerHTML = '<div class="att-col"><div class="att-empty">' + esc(T.none) + "</div></div>";
+            return;
+          }
+          var rows = data.submissions
+            .map(function (sub) {
+              var pct = sub.total ? Math.round((sub.score / sub.total) * 100) : 0;
+              return (
+                '<div class="att-row"><div class="att-l"><b>' + esc(sub.name) + "</b>" +
+                '<div class="att-bar"><i style="width:' + pct + '%"></i></div>' +
+                '<small style="color:var(--ink-3);font-size:11px">' + esc(when(sub.submittedAt)) + "</small></div>" +
+                '<span class="att-score">' + num(sub.score) + "/" + num(sub.total) + " · " + num(pct) + "%</span></div>"
+              );
+            })
+            .join("");
+          var stats = data.stats || {};
+          var summary =
+            '<div class="att-row"><div class="att-l"><b>' + esc(T.average) + "</b></div><span class=\"att-score\">" + num(stats.average == null ? "–" : stats.average) + "%</span></div>" +
+            '<div class="att-row"><div class="att-l"><b>' + esc(T.best) + "</b></div><span class=\"att-score\">" + num(stats.best == null ? "–" : stats.best) + "%</span></div>" +
+            '<div class="att-row"><div class="att-l"><b>' + esc(T.worst) + "</b></div><span class=\"att-score\">" + num(stats.worst == null ? "–" : stats.worst) + "%</span></div>";
+          cols.innerHTML =
+            '<div class="att-col"><div class="att-h"><span>' + esc(T.submitted) + "</span><i>" + num(data.submissions.length) + "</i></div>" + rows + "</div>" +
+            '<div class="att-col att-col-miss"><div class="att-h"><span>' + esc(T.summary) + "</span><i>" + num(data.submissions.length) + "</i></div>" + summary + "</div>";
+        })
+        .catch(function () {
+          var cols = document.getElementById("lv-cols-" + entry.id);
+          if (cols) cols.innerHTML = '<div class="att-col"><div class="att-empty">' + esc(T.failed) + "</div></div>";
+        });
+    });
+    attHeader(list.length);
+  }
+
+  function addRefreshButton() {
+    var panel = document.getElementById("att-panel");
+    if (!panel) return;
+    var heading = panel.querySelector("h3");
+    if (!heading || document.getElementById("lv-refresh")) return;
+    var button = document.createElement("button");
+    button.type = "button";
+    button.id = "lv-refresh";
+    button.className = "btn btn-line";
+    button.style.cssText = "font-size:12px;padding:7px 12px;margin-inline-start:10px";
+    button.textContent = T.refresh;
+    button.addEventListener("click", function () { renderAttendance(); });
+    heading.appendChild(button);
+  }
+
+  /** Saves a generated exam and puts its student link in front of the teacher. */
+  function publish(payload) {
+    return fetch("/api/exams", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    })
+      .then(function (res) {
+        return res.json().then(function (data) {
+          if (!res.ok) {
+            var error = new Error(data.error || "failed");
+            error.code = data.error || "failed";
+            throw error;
+          }
+          return data;
+        });
+      })
+      .then(function (saved) {
+        remember({
+          id: saved.id,
+          token: saved.token,
+          title: saved.title || payload.title,
+          meta: payload.meta || "",
+          count: saved.count,
+          lang: saved.lang,
+          createdAt: new Date().toISOString(),
+        });
+        linkBlock(saved);
+        renderList();
+        renderAttendance();
+        return saved;
+      });
+  }
+
+  function message(error) {
+    var code = error && error.code;
+    if (code === "store_unavailable") return T.storeDown;
+    if (code === "rate_limited") return T.busy;
+    return T.failed;
+  }
+
+  function init() {
+    var params = new URLSearchParams(location.search);
+    var id = params.get("e");
+    var token = params.get("t");
+    if (id && token) {
+      remember({ id: id, token: token, title: id, meta: "", count: 0, createdAt: new Date().toISOString() });
+      fetch("/api/exam?id=" + encodeURIComponent(id) + "&t=" + encodeURIComponent(token), { cache: "no-store" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data || !data.exam) return;
+          var list = load().map(function (item) {
+            if (item.id !== id) return item;
+            return { id: id, token: token, title: data.exam.title, meta: data.exam.meta || "", count: data.exam.count, lang: data.exam.lang, createdAt: item.createdAt };
+          });
+          save(list);
+          renderList();
+          renderAttendance();
+        })
+        .catch(function () {});
+    }
+    addRefreshButton();
+    renderList();
+    renderAttendance();
+  }
+
+  window.AshrafExams = { publish: publish, message: message, refresh: renderAttendance, init: init };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
