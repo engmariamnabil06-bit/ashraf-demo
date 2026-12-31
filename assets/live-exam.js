@@ -44,6 +44,7 @@
       weak: "راجع الدرس تاني",
       yourAnswer: "إجابتك كانت صح: ",
       rightAnswer: "الإجابة الصح: ",
+      yourAnswerWrong: "إجابتك كانت",
       notAnswered: "لسه مجاوبتش",
       sent: "الورقة اتسلّمت، والنتيجة وصلت للأستاذ.",
       backToLesson: "ارجع للدرس",
@@ -78,6 +79,7 @@
       weak: "Go over the lesson again",
       yourAnswer: "Your answer was right: ",
       rightAnswer: "The right answer: ",
+      yourAnswerWrong: "You answered",
       notAnswered: "Not answered",
       sent: "Your paper is in, and the result reached your teacher.",
       backToLesson: "Back to the lesson",
@@ -119,7 +121,15 @@
   }
 
   var exam = null;
-  var state = load() || { name: "", answers: [], startedAt: null, left: null, result: null };
+  var state = load() || { name: "", answers: [], startedAt: null, deadline: null, result: null };
+  // Older saves kept a remaining-seconds number that never went down; turn one into a deadline.
+  if (state.startedAt && !state.deadline && state.savedAt) {
+    state.deadline = state.savedAt + (Number(state.left) || 600) * 1000;
+  }
+  function remaining() {
+    if (!state.deadline) return exam ? exam.durationSeconds : 0;
+    return Math.max(0, Math.round((state.deadline - Date.now()) / 1000));
+  }
   var timer = null;
 
   function errorPanel(text, withRetry) {
@@ -190,7 +200,7 @@
       }
       state.name = name.slice(0, 40);
       state.startedAt = new Date().toISOString();
-      state.left = exam.durationSeconds;
+      state.deadline = Date.now() + exam.durationSeconds * 1000;
       state.result = null;
       save(state);
       renderExam(false);
@@ -249,7 +259,7 @@
     if (timer) clearInterval(timer);
     var el = document.getElementById("lv-time");
     function tick() {
-      var shown = state.left - Math.floor((Date.now() - state.savedAt) / 1000);
+      var shown = remaining();
       if (el) el.textContent = mmss(shown);
       if (shown <= 0) {
         clearInterval(timer);
@@ -262,10 +272,10 @@
   }
 
   function renderExam(resumed) {
-    if (resumed && state.left == null) state.left = exam.durationSeconds;
+    if (resumed && !state.deadline) state.deadline = Date.now() + exam.durationSeconds * 1000;
     shell.innerHTML =
       '<div class="exam-bar" id="lv-bar">' +
-      '<div class="eb-l"><span class="eb-timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span id="lv-time">' + mmss(state.left || exam.durationSeconds) + "</span></span>" +
+      '<div class="eb-l"><span class="eb-timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span id="lv-time">' + mmss(remaining()) + "</span></span>" +
       '<div class="eb-prog"><i id="lv-prog"></i></div></div>' +
       '<span class="eb-count" id="lv-count"></span></div>' +
       (resumed ? '<div class="callout" style="margin-bottom:16px">' + esc(T.resume) + "</div>" : "") +
@@ -285,7 +295,7 @@
     if (!auto && submit && submit.disabled) return;
     if (timer) { clearInterval(timer); timer = null; }
     if (submit) { submit.disabled = true; submit.textContent = T.submitting; }
-    var elapsed = exam.durationSeconds - Math.max(0, state.left - Math.floor((Date.now() - state.savedAt) / 1000));
+    var elapsed = Math.max(0, exam.durationSeconds - remaining());
     fetch("/api/exam?id=" + encodeURIComponent(examId), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -302,8 +312,8 @@
         });
       })
       .then(function (result) {
+        result.elapsed = elapsed;
         state.result = result;
-        state.left = Math.max(0, state.left - Math.floor((Date.now() - state.savedAt) / 1000));
         save(state);
         renderResult(result, false);
       })
@@ -321,7 +331,7 @@
     var pct = result.pct;
     var C = 2 * Math.PI * 56;
     var head = pct >= 80 ? T.good : pct >= 50 ? T.ok : T.weak;
-    var spent = exam ? Math.max(0, exam.durationSeconds - (state.left || 0)) : 0;
+    var spent = Number(result.elapsed) || (exam ? Math.max(0, exam.durationSeconds - remaining()) : 0);
     shell.innerHTML =
       '<div class="scorecard"><div class="ring"><svg viewBox="0 0 132 132">' +
       '<circle cx="66" cy="66" r="56" stroke="rgba(243,239,231,.12)" stroke-width="4" fill="none"/>' +
@@ -337,7 +347,7 @@
           return (
             '<div class="rev' + (right ? "" : " bad") + '"><div class="rt">' + num(qi + 1) + ". " + esc(q.text) + "</div>" +
             '<div class="ra">' + esc(right ? T.yourAnswer : T.rightAnswer) + esc(right ? chosenText : q.options[q.correctIndex]) + "</div>" +
-            (right ? "" : '<div class="ra" style="color:var(--ink-3);font-size:13px">' + esc(T.notAnswered) + ": " + esc(chosenText) + "</div>") +
+            (right ? "" : '<div class="ra" style="color:var(--ink-3);font-size:13px">' + esc(q.chosen > -1 ? T.yourAnswerWrong : T.notAnswered) + ": " + esc(chosenText) + "</div>") +
             '<div style="color:var(--ink-3);font-size:13.5px;margin-top:6px">' + esc(q.explanation) + "</div></div>"
           );
         })
